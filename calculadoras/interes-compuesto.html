@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Interés Compuesto Mensual (USD y EUR) | FinanzasCalc</title>
+  <meta name="description" content="Calcula cuánto crecerá tu ahorro o inversión con interés compuesto y aportes mensuales en dólares (EE. UU.) o euros (España).">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a href="../index.html" class="brand">FinanzasCalc</a>
+      <nav><a href="../index.html">← Todas las calculadoras</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Calculadora de Interés Compuesto (USD / EUR)</h1>
+    <p>Estima el capital acumulado combinando tu depósito inicial, aportes mensuales y tasa anual efectiva.</p>
+
+    <div class="calc-box">
+      <div class="field">
+        <label for="moneda">Moneda</label>
+        <select id="moneda">
+          <option value="$">Dólares estadounidenses (USD $)</option>
+          <option value="€">Euros (EUR €)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="inicial">Capital inicial</label>
+        <input type="number" id="inicial" value="1000" min="0">
+      </div>
+      <div class="field">
+        <label for="mensual">Aporte mensual</label>
+        <input type="number" id="mensual" value="200" min="0">
+      </div>
+      <div class="field">
+        <label for="tasa">Tasa de interés anual (%)</label>
+        <input type="number" id="tasa" value="7" step="0.1" min="0">
+      </div>
+      <div class="field">
+        <label for="anos">Plazo en años</label>
+        <input type="number" id="anos" value="10" min="1" max="50">
+      </div>
+      <div class="result-box" id="resultado"></div>
+    </div>
+
+    <section>
+      <h2>¿Cómo funciona este cálculo?</h2>
+      <p>El interés compuesto reinvierte los rendimientos generados cada mes sobre el saldo acumulado. Es una referencia clave tanto para cuentas de alto rendimiento e índices en Estados Unidos como para fondos indexados y planes de ahorro en España.</p>
+    </section>
+  </main>
+
+  <script>
+    function calcular() {
+      const m = document.getElementById('moneda').value;
+      const p = parseFloat(document.getElementById('inicial').value) || 0;
+      const pmt = parseFloat(document.getElementById('mensual').value) || 0;
+      const r = (parseFloat(document.getElementById('tasa').value) || 0) / 100 / 12;
+      const n = (parseFloat(document.getElementById('anos').value) || 1) * 12;
+
+      let total = p;
+      for (let i = 0; i < n; i++) {
+        total = (total + pmt) * (1 + r);
+      }
+      const aportado = p + (pmt * n);
+      const intereses = total - aportado;
+
+      document.getElementById('resultado').innerHTML =
+        `Total estimado: ${m}${total.toLocaleString('es-ES', {maximumFractionDigits: 2})}<br>` +
+        `Total aportado: ${m}${aportado.toLocaleString('es-ES', {maximumFractionDigits: 2})} | ` +
+        `Rendimiento generado: ${m}${intereses.toLocaleString('es-ES', {maximumFractionDigits: 2})}`;
+    }
+    document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calcular));
+    calcular();
+  </script>
+</body>
+</html>
