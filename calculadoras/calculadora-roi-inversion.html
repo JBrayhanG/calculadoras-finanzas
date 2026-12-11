@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Retorno de Inversión (ROI)</title>
+    <meta name="description" content="Mide la rentabilidad neta y el porcentaje de ganancia de cualquier inversión o proyecto.">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="topbar">
+        <a href="../index.html">← Todas las calculadoras</a>
+        <div class="brand">Calculadora Financiera</div>
+    </div>
+
+    <div class="container">
+        <h1>Calculadora de Retorno de Inversión (ROI)</h1>
+        <p>Mide la rentabilidad neta y el porcentaje de ganancia de cualquier inversión o proyecto.</p>
+
+        <div class="calc-box">
+            <div class="field">
+                <label for="currency">Moneda</label>
+                <select id="currency">
+                    <option value="USD" selected>Dólares (USD $)</option>
+                    <option value="EUR">Euros (EUR €)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="investment">Inversión Inicial</label>
+                <input type="number" id="investment" value="10000" min="0" step="100">
+            </div>
+
+            <div class="field">
+                <label for="revenue">Ingresos Totales (o Valor Final)</label>
+                <input type="number" id="revenue" value="15000" min="0" step="100">
+            </div>
+
+            <div class="result-box">
+                <h3>Resultados del Proyecto</h3>
+                <p><strong>ROI (Retorno de Inversión):</strong> <span id="roiResult">50.00%</span></p>
+                <p><strong>Beneficio Neto:</strong> <span id="netProfit">+$5,000.00</span></p>
+            </div>
+        </div>
+
+        <section class="explanation" style="margin-top: 30px;">
+            <h2>Entender el ROI en tus proyectos financieros</h2>
+            <p>El Retorno de Inversión (ROI) es una métrica fundamental utilizada tanto por inversores en Estados Unidos como en España para evaluar la eficiencia de una inversión. Ya sea que estés lanzando un negocio, invirtiendo en bienes raíces o analizando campañas de marketing, conocer el ROI te permite saber exactamente cuánto dinero estás ganando en relación con el capital arriesgado.</p>
+            <p>Para los hispanohablantes en EE. UU., esta herramienta es vital para calcular la rentabilidad de pequeños negocios y bienes raíces (*real estate*), mientras que en España resulta igualmente indispensable para autónomos y PYMES que buscan optimizar sus presupuestos y medir la ganancia neta (*beneficio neto*) frente a los costes iniciales.</p>
+
+            <h3>Preguntas Frecuentes (FAQ)</h3>
+            <div class="faq-item" style="margin-bottom: 15px;">
+                <strong>¿Cómo se calcula exactamente el ROI?</strong>
+                <p>La fórmula estándar es: $\text{ROI} = \frac{\text{Ingresos Totales} - \text{Inversión Inicial}}{\text{Inversión Inicial}} \times 100$. El resultado se expresa en porcentaje.</p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 15px;">
+                <strong>¿Qué se considera un buen ROI?</strong>
+                <p>Depende de la industria y el nivel de riesgo. En términos generales, un ROI superior al 0% indica que el proyecto es rentable. En inversiones bursátiles o inmobiliarias, un ROI anual de entre el 7% y el 15% suele considerarse muy sólido.</p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 15px;">
+                <strong>¿El ROI tiene en cuenta el factor tiempo?</strong>
+                <p>El ROI básico no contempla cuánto tiempo ha tomado generar esa ganancia. Por ello, los inversores profesionales suelen complementarlo con tasas anualizadas para comparar proyectos de distinta duración.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const currencySelect = document.getElementById('currency');
+        const investmentInput = document.getElementById('investment');
+        const revenueInput = document.getElementById('revenue');
+        const roiResult = document.getElementById('roiResult');
+        const netProfit = document.getElementById('netProfit');
+
+        function calculateROI() {
+            const currency = currencySelect.value === 'USD' ? '$' : '€';
+            const investment = parseFloat(investmentInput.value) || 0;
+            const revenue = parseFloat(revenueInput.value) || 0;
+
+            const profit = revenue - investment;
+            let roi = 0;
+
+            if (investment > 0) {
+                roi = (profit / investment) * 100;
+            } else if (revenue > 0) {
+                roi = 100;
+            }
+
+            // Formatear resultados
+            roiResult.textContent = roi.toFixed(2) + '%';
+            
+            const formattedProfit = Math.abs(profit).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (profit >= 0) {
+                netProfit.textContent = `+${currency}${formattedProfit}`;
+                netProfit.style.color = 'inherit';
+            } else {
+                netProfit.textContent = `-${currency}${formattedProfit}`;
+                netProfit.style.color = '#d9534f';
+            }
+        }
+
+        currencySelect.addEventListener('change', calculateROI);
+        investmentInput.addEventListener('input', calculateROI);
+        revenueInput.addEventListener('input', calculateROI);
+
+        // Cálculo inicial
+        calculateROI();
+    </script>
+</body>
+</html>
