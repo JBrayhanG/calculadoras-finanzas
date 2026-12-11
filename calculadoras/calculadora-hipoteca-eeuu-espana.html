@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Cuota Hipotecaria (USD y EUR)</title>
+    <meta name="description" content="Calcula el pago mensual de una hipoteca fija, intereses totales y tabla resumen para compradores en EE. UU. y España.">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="container">
+            <span class="brand">FinanzasNet</span>
+            <a href="../index.html">← Todas las calculadoras</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <h1>Calculadora de Cuota Hipotecaria</h1>
+        <p>Calcula fácilmente tu pago mensual, intereses totales y amortización para propiedades en EE. UU., España o cualquier país, adaptando la moneda.</p>
+
+        <div class="calc-box">
+            <div class="field">
+                <label for="moneda">Moneda:</label>
+                <select id="moneda">
+                    <option value="USD" data-simbolo="$" selected>Dólares (USD $)</option>
+                    <option value="EUR" data-simbolo="€">Euros (EUR €)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="monto">Precio de la propiedad:</label>
+                <input type="number" id="monto" value="300000" min="0" step="1000">
+            </div>
+
+            <div class="field">
+                <label for="pagoInicial">Pago inicial (Enganche / Entrada):</label>
+                <input type="number" id="pagoInicial" value="60000" min="0" step="1000">
+            </div>
+
+            <div class="field">
+                <label for="interes">Tasa de interés anual (%):</label>
+                <input type="number" id="interes" value="5.5" min="0" step="0.1">
+            </div>
+
+            <div class="field">
+                <label for="plazo">Plazo del préstamo (años):</label>
+                <input type="number" id="plazo" value="30" min="1" max="50">
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h2>Resultados Estimados</h2>
+            <p><strong>Pago Mensual (Cuota):</strong> <span id="resCuota">$0.00</span></p>
+            <p><strong>Monto Solicitado del Préstamo:</strong> <span id="resPrestamo">$0.00</span></p>
+            <p><strong>Total de Intereses Pagados:</strong> <span id="resIntereses">$0.00</span></p>
+            <p><strong>Costo Total del Préstamo:</strong> <span id="resTotal">$0.00</span></p>
+        </div>
+
+        <section style="margin-top: 40px;">
+            <h2>Guía rápida para compradores en EE. UU. y España</h2>
+            <p>Comprar una vivienda requiere entender cómo funciona la financiación a tipo fijo. En Estados Unidos, los plazos habituales son a 30 y 15 años, y frecuentemente se incluye el impuesto sobre la propiedad (property tax) y el seguro hipotecario (PMI) si el pago inicial es menor al 20%. En España, lo más común son los préstamos a 25 o 30 años, donde los tipos pueden ser fijos o variables (Euríbor + diferencial), y se deben contemplar los gastos e impuestos de compraventa (IVA/ITP y actos jurídicos documentados), los cuales usualmente no financia el banco.</p>
+
+            <h3>Preguntas Frecuentes (FAQ)</h3>
+            
+            <h4>1. ¿Qué incluye la cuota mensual calculada aquí?</h4>
+            <p>Esta calculadora muestra estrictamente el principal y los intereses (PI). No incluye seguros de hogar, impuestos locales sobre la propiedad (property taxes) ni comisiones de apertura, los cuales varían según cada estado o comunidad autónoma.</p>
+
+            <h4>2. ¿Es mejor una hipoteca a tasa fija o variable?</h4>
+            <p>Una hipoteca a tipo fijo garantiza que tu cuota mensual no cambiará durante toda la vida del préstamo, brindando estabilidad presupuestaria. Una hipoteca variable puede ofrecer cuotas iniciales más bajas, pero expone al comprador a subidas en los tipos de interés del mercado (como el SOFR en EE. UU. o el Euríbor en la Eurozona).</p>
+
+            <h4>3. ¿Cómo puedo reducir el pago mensual de mi hipoteca?</h4>
+            <p>Puedes disminuir tu cuota mensual aumentando el pago inicial (entrada/enganche) para solicitar menos dinero al banco, buscando una tasa de interés más competitiva mediante la comparación de prestamistas, o ampliando el plazo de amortización a más años (aunque esto último eleve el costo total de los intereses a largo plazo).</p>
+        </section>
+    </main>
+
+    <footer style="text-align: center; margin: 40px 0; font-size: 0.9rem; color: #666;">
+        <p>&copy; 2025 FinanzasNet. Herramienta de estimación financiera orientada a la planificación.</p>
+    </footer>
+
+    <script>
+        const monedaSelect = document.getElementById('moneda');
+        const montoInput = document.getElementById('monto');
+        const pagoInicialInput = document.getElementById('pagoInicial');
+        const interesInput = document.getElementById('interes');
+        const plazoInput = document.getElementById('plazo');
+
+        const resCuota = document.getElementById('resCuota');
+        const resPrestamo = document.getElementById('resPrestamo');
+        const resIntereses = document.getElementById('resIntereses');
+        const resTotal = document.getElementById('resTotal');
+
+        function calcularHipoteca() {
+            const simbolo = monedaSelect.options[monedaSelect.selectedIndex].getAttribute('data-simbolo');
+            
+            const precioPropiedad = parseFloat(montoInput.value) || 0;
+            const pagoInicial = parseFloat(pagoInicialInput.value) || 0;
+            const tasaAnual = parseFloat(interesInput.value) || 0;
+            const anos = parseFloat(plazoInput.value) || 0;
+
+            const principal = Math.max(0, precioPropiedad - pagoInicial);
+            const meses = anos * 12;
+            const tasaMensual = (tasaAnual / 100) / 12;
+
+            let cuotaMensual = 0;
+            let totalIntereses = 0;
+            let costoTotal = 0;
+
+            if (principal > 0 && meses > 0) {
+                if (tasaMensual > 0) {
+                    cuotaMensual = principal * (tasaMensual * Math.pow(1 + tasaMensual, meses)) / (Math.pow(1 + tasaMensual, meses) - 1);
+                } else {
+                    cuotaMensual = principal / meses;
+                }
+                costoTotal = cuotaMensual * meses;
+                totalIntereses = costoTotal - principal;
+            }
+
+            resCuota.textContent = `${simbolo}${cuotaMensual.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            resPrestamo.textContent = `${simbolo}${principal.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            resIntereses.textContent = `${simbolo}${totalIntereses.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            resTotal.textContent = `${simbolo}${costoTotal.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        [monedaSelect, montoInput, pagoInicialInput, interesInput, plazoInput].forEach(elemento => {
+            elemento.addEventListener('input', calcularHipoteca);
+            elemento.addEventListener('change', calcularHipoteca);
+        });
+
+        // Cálculo inicial al cargar la página
+        calcularHipoteca();
+    </script>
+</body>
+</html>
