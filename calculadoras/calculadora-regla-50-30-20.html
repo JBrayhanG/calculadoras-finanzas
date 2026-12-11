@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Presupuesto 50/30/20</title>
+    <meta name="description" content="Distribuye tu ingreso neto mensual en necesidades, gastos personales y ahorro en dólares o euros.">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="container">
+            <a href="../index.html" class="brand">← Todas las calculadoras</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <h1>Calculadora de Presupuesto 50/30/20</h1>
+        <p>Organiza tus finanzas personales de manera sencilla dividiendo tus ingresos netos mensuales según la popular regla 50/30/20.</p>
+
+        <div class="calc-box">
+            <div class="field">
+                <label for="moneda">Moneda:</label>
+                <select id="moneda">
+                    <option value="USD">Dólares (USD $)</option>
+                    <option value="EUR">Euros (EUR €)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="ingreso">Ingreso Neto Mensual:</label>
+                <input type="number" id="ingreso" value="2500" min="0" step="50">
+            </div>
+
+            <div class="result-box">
+                <h3>Distribución Sugerida</h3>
+                <p><strong>Necesidades (50%):</strong> <span id="necesidades">1250.00</span></p>
+                <p><strong>Gastos Personales (30%):</strong> <span id="deseos">750.00</span></p>
+                <p><strong>Ahorro e Inversión (20%):</strong> <span id="ahorro">500.00</span></p>
+            </div>
+        </div>
+
+        <section class="info-section" style="margin-top: 2rem;">
+            <h2>¿Cómo funciona la regla 50/30/20?</h2>
+            <p>Popularizada por Elizabeth Warren, esta regla presupuestaria es ideal tanto para la comunidad hispana en Estados Unidos como en España. Consiste en destinar el 50% de tus ingresos netos (después de impuestos) a obligaciones básicas como vivienda, alimentación, servicios públicos y transporte. El 30% se reserva para estilo de vida y caprichos (ocio, cenas fuera, suscripciones), mientras que el 20% restante se enfoca en construir un fondo de emergencia, pagar deudas de alto interés o invertir para el futuro.</p>
+
+            <h2>Preguntas Frecuentes (FAQ)</h2>
+            <h3>1. ¿El cálculo se basa en el salario bruto o neto?</h3>
+            <p>Debe realizarse siempre utilizando tu ingreso neto, es decir, el dinero real que recibes en tu cuenta bancaria cada mes tras deducciones de impuestos y seguros sociales (como la nómina neta en España o el "take-home pay" en EE. UU.).</p>
+
+            <h3>2. ¿Qué pasa si mis necesidades superan el 50%?</h3>
+            <p>Es una situación muy común, especialmente en grandes ciudades con altos costos de alquiler o vivienda. Si tus gastos fijos son muy elevados, puedes ajustar temporalmente los porcentajes (por ejemplo, 60/25/15) e ir reduciendo gastos hormiga poco a poco hasta alcanzar la meta ideal.</p>
+
+            <h3>3. ¿Debo incluir el pago de deudas en necesidades o en ahorro?</h3>
+            <p>Los pagos mínimos de deudas (tarjetas de crédito, préstamos de coche o hipoteca) forman parte de tus <strong>necesidades</strong>. Sin embargo, cualquier aportación extra que hagas para liquidar deudas antes de tiempo se considera parte del bloque de <strong>ahorro</strong>.</p>
+        </section>
+    </main>
+
+    <script>
+        const ingresoInput = document.getElementById('ingreso');
+        const monedaSelect = document.getElementById('moneda');
+        const necesidadesSpan = document.getElementById('necesidades');
+        const deseosSpan = document.getElementById('deseos');
+        const ahorroSpan = document.getElementById('ahorro');
+
+        function calcularPresupuesto() {
+            const ingreso = parseFloat(ingresoInput.value) || 0;
+            const simbolo = monedaSelect.value === 'USD' ? '$' : '€';
+
+            const necesidades = ingreso * 0.50;
+            const deseos = ingreso * 0.30;
+            const ahorro = ingreso * 0.20;
+
+            necesidadesSpan.textContent = `${simbolo}${necesidades.toFixed(2)}`;
+            deseosSpan.textContent = `${simbolo}${deseos.toFixed(2)}`;
+            ahorroSpan.textContent = `${simbolo}${ahorro.toFixed(2)}`;
+        }
+
+        ingresoInput.addEventListener('input', calcularPresupuesto);
+        monedaSelect.addEventListener('change', calcularPresupuesto);
+
+        calcularPresupuesto();
+    </script>
+</body>
+</html>
