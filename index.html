@@ -3,136 +3,426 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadoras Financieras | JBrayhanG</title>
+  <title>Calculadoras Financieras en USD y EUR | JBrayhanG</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938"
        crossorigin="anonymous"></script>
   <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: #94a3b8;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       margin: 0;
-      padding: 0;
-      background: #0f172a;
-      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+
     .container {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 32px 20px;
+      padding: 0 24px;
     }
-    header {
-      margin-bottom: 28px;
+
+    /* Barra superior institucional */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
+
+    .navbar-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Cabecera */
+    .hero {
+      padding: 44px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breadcrumb {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid #a7f3d0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
     h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
     }
+
     .subtitle {
       margin: 0;
-      color: #cbd5e1;
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      max-width: 64ch;
     }
-    .grid {
+
+    /* Cuadrícula de calculadoras */
+    .section {
+      padding: 40px 0 24px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin: 24px 0 36px;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 20px;
     }
+
     .card {
-      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
       text-decoration: none;
-      background: #1e293b;
-      color: #f8fafc;
-      padding: 20px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
+
     .card:hover {
-      border-color: #38bdf8;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-hover);
     }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
     .card h3 {
       margin: 0 0 8px;
-      color: #38bdf8;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
     }
+
     .card p {
       margin: 0;
-      color: #cbd5e1;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
     }
+
+    .card-action {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card:hover .card-action {
+      color: var(--accent);
+    }
+
+    /* Aviso de uso */
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 24px 0 44px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .notice p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Pie de página */
     footer {
-      border-top: 1px solid #334155;
-      padding-top: 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 0 38px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-top {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      justify-content: space-between;
-      color: #94a3b8;
-      font-size: 0.9rem;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
-    footer a {
-      color: #38bdf8;
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
       text-decoration: none;
+      font-weight: 500;
     }
-    footer a:hover {
-      text-decoration: underline;
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      padding-top: 14px;
+      font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Calculadoras Financieras</h1>
-      <p class="subtitle">Herramientas prácticas en USD y EUR para presupuesto, ahorro, préstamos e inversión.</p>
-    </header>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="https://jbrayhang.github.io/">
+        <span class="brand-mark">JB</span>
+        <span>JBrayhanG · Finanzas</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="https://jbrayhang.github.io/">Inicio</a>
+        <a href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Comisiones</a>
+        <a href="https://jbrayhang.github.io/conversores-rapidos/">Conversores</a>
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-      <div class="grid">
-        <a class="card" href="calculadoras/calculadora-hipoteca-eeuu-espana.html">
-          <h3>Calculadora de Cuota Hipotecaria (USD y EUR)</h3>
-          <p>Calcula el pago mensual de una hipoteca fija, intereses totales y tabla resumen para compradores en EE. UU. y España.</p>
+  <main class="container">
+    <section class="hero">
+      <div class="breadcrumb"><a href="https://jbrayhang.github.io/">Inicio</a> / Calculadoras Financieras</div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Cálculo directo en navegador · Referencias en USD y EUR</span>
+      </div>
+      <h1>Calculadoras Financieras</h1>
+      <p class="subtitle">
+        Herramientas prácticas en USD y EUR para presupuesto, ahorro, préstamos e inversión con estructura clara y sin registros.
+      </p>
+    </section>
+
+    <section class="section" aria-label="Catálogo de calculadoras">
+      <div class="section-head">
+        <h2>Herramientas disponibles</h2>
+        <p>Elige la calculadora según el escenario que deseas simular.</p>
+      </div>
+
+      <div class="cards-grid">
+        <a class="card" href="cuota-hipotecaria.html">
+          <div>
+            <span class="card-badge">Vivienda · USD / EUR</span>
+            <h3>Calculadora de Cuota Hipotecaria (USD y EUR)</h3>
+            <p>Calcula el pago mensual de una hipoteca fija, intereses totales y tabla resumen para compradores en EE. UU. y España.</p>
+          </div>
+          <span class="card-action">Abrir calculadora →</span>
         </a>
-        <a class="card" href="calculadoras/calculadora-regla-50-30-20.html">
-          <h3>Calculadora de Presupuesto 50/30/20</h3>
-          <p>Distribuye tu ingreso neto mensual en necesidades, gastos personales y ahorro en dólares o euros.</p>
+
+        <a class="card" href="presupuesto-50-30-20.html">
+          <div>
+            <span class="card-badge">Presupuesto mensual</span>
+            <h3>Calculadora de Presupuesto 50/30/20</h3>
+            <p>Distribuye tu ingreso neto mensual en necesidades, gastos personales y ahorro en dólares o euros.</p>
+          </div>
+          <span class="card-action">Abrir calculadora →</span>
         </a>
-        <a class="card" href="calculadoras/calculadora-tarifa-freelance-remoto.html">
-          <h3>Calculadora de Tarifa por Hora Freelance</h3>
-          <p>Calcula cuánto cobrar por hora en USD o EUR según tu meta mensual, vacaciones e impuestos estimados.</p>
+
+        <a class="card" href="tarifa-hora-freelance.html">
+          <div>
+            <span class="card-badge">Ingresos independientes</span>
+            <h3>Calculadora de Tarifa por Hora Freelance</h3>
+            <p>Calcula cuánto cobrar por hora en USD o EUR según tu meta mensual, vacaciones e impuestos estimados.</p>
+          </div>
+          <span class="card-action">Abrir calculadora →</span>
         </a>
-        <a class="card" href="calculadoras/calculadora-fondo-emergencia.html">
-          <h3>Calculadora de Fondo de Emergencia</h3>
-          <p>Determina cuánto ahorrar para cubrir de 3 a 12 meses de gastos esenciales en EE. UU. o España.</p>
+
+        <a class="card" href="fondo-emergencia.html">
+          <div>
+            <span class="card-badge">Respaldo y liquidez</span>
+            <h3>Calculadora de Fondo de Emergencia</h3>
+            <p>Determina cuánto ahorrar para cubrir de 3 a 12 meses de gastos esenciales en EE. UU. o España.</p>
+          </div>
+          <span class="card-action">Abrir calculadora →</span>
         </a>
-        <a class="card" href="calculadoras/calculadora-amortizacion-prestamo.html">
-          <h3>Calculadora de Préstamo Personal y Cuotas</h3>
-          <p>Simula la cuota mensual y el costo total de financiación de un préstamo en USD o EUR.</p>
+
+        <a class="card" href="prestamo-personal.html">
+          <div>
+            <span class="card-badge">Financiación</span>
+            <h3>Calculadora de Préstamo Personal y Cuotas</h3>
+            <p>Simula la cuota mensual y el costo total de financiación de un préstamo en USD o EUR.</p>
+          </div>
+          <span class="card-action">Abrir calculadora →</span>
         </a>
-        <a class="card" href="calculadoras/calculadora-roi-inversion.html">
-          <h3>Calculadora de Retorno de Inversión (ROI)</h3>
-          <p>Mide la rentabilidad neta y el porcentaje de ganancia de cualquier inversión o proyecto.</p>
+
+        <a class="card" href="retorno-inversion-roi.html">
+          <div>
+            <span class="card-badge">Rendimiento</span>
+            <h3>Calculadora de Retorno de Inversión (ROI)</h3>
+            <p>Mide la rentabilidad neta y el porcentaje de ganancia de cualquier inversión o proyecto.</p>
+          </div>
+          <span class="card-action">Abrir calculadora →</span>
         </a>
-        <a class="card" href="calculadoras/calculadora-ahorro-jubilacion.html">
-          <h3>Calculadora de Ahorro para el Retiro / Jubilación</h3>
-          <p>Estima el capital acumulado a largo plazo para planes tipo 401(k), IRA o planes de pensiones.</p>
-        </a>
-        <a class="card" href="calculadoras/interes-compuesto.html">
-          <h3>Calculadora de Interés Compuesto</h3>
-          <p>Proyecta el crecimiento de tu capital inicial y aportes periódicos en USD o EUR.</p>
-        </a>
+
         <!-- FIN_TARJETAS -->
       </div>
-    </main>
+    </section>
 
-    <footer>
-      <span>Herramientas orientativas; no constituyen asesoría financiera.</span>
-      <div>
-        <a href="privacidad.html">Privacidad</a> ·
-        <a href="terminos.html">Términos</a> ·
-        <a href="contacto.html">Contacto</a>
+    <section class="notice" aria-label="Nota informativa">
+      <h2>Criterio de uso</h2>
+      <p>
+        Los resultados de estas calculadoras son estimaciones matemáticas con fines orientativos y educativos. No constituyen asesoría financiera, fiscal ni de inversión vinculante.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <strong>JBrayhanG · Calculadoras Financieras</strong>
+        <div class="footer-links">
+          <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Política de Privacidad</a>
+          <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos de Uso</a>
+          <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
+        </div>
       </div>
-    </footer>
-  </div>
+      <div class="footer-bottom">
+        © 2026 JBrayhanG · Soporte y consultas: brayhangonzalez26@gmail.com
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
