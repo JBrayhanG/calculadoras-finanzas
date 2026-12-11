@@ -30,8 +30,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git diff --staged --quiet || git commit -m "Nueva calculadora financiera verificada por IA"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Nueva calculadora financiera verificada por IA"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Desplegar web en vivo
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       - name: Desplegar web en vivo
         id: deployment
