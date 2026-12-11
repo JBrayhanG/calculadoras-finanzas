@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Fondo de Emergencia</title>
+    <meta name="description" content="Determina cuánto ahorrar para cubrir de 3 a 12 meses de gastos esenciales en EE. UU. o España.">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <a href="../index.html" class="brand">← Todas las calculadoras</a>
+        </div>
+
+        <main>
+            <h1>Calculadora de Fondo de Emergencia</h1>
+            <p>Calcula el colchón financiero ideal para protegerte ante imprevistos como pérdida de empleo o emergencias médicas, adaptado a tu estilo de vida en EE. UU. o España.</p>
+
+            <div class="calc-box">
+                <div class="field">
+                    <label for="currency">Moneda:</label>
+                    <select id="currency">
+                        <option value="USD" selected>Dólares (USD $)</option>
+                        <option value="EUR">Euros (EUR €)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="housing">Vivienda (Alquiler / Hipoteca / HOA):</label>
+                    <input type="number" id="housing" value="1200" min="0" step="50">
+                </div>
+
+                <div class="field">
+                    <label for="utilities">Servicios (Luz, Agua, Gas, Internet, Teléfono):</label>
+                    <input type="number" id="utilities" value="250" min="0" step="10">
+                </div>
+
+                <div class="field">
+                    <label for="food">Alimentación y Supermercado:</label>
+                    <input type="number" id="food" value="400" min="0" step="10">
+                </div>
+
+                <div class="field">
+                    <label for="transport">Transporte (Gasolina, Seguro de Auto, Transporte Público):</label>
+                    <input type="number" id="transport" value="300" min="0" step="10">
+                </div>
+
+                <div class="field">
+                    <label for="insurance">Seguros (Salud, Vida, etc.):</label>
+                    <input type="number" id="insurance" value="200" min="0" step="10">
+                </div>
+
+                <div class="field">
+                    <label for="debt">Pagos Mínimos de Deudas (Tarjetas, Préstamos):</label>
+                    <input type="number" id="debt" value="150" min="0" step="10">
+                </div>
+
+                <div class="field">
+                    <label for="other">Otros Gastos Esenciales (Educación, Suscripciones críticas):</label>
+                    <input type="number" id="other" value="100" min="0" step="10">
+                </div>
+
+                <div class="result-box">
+                    <h3>Gastos Mensuales Totales: <span id="monthlyTotal">0</span></h3>
+                    <p><strong>Fondo Básico (3 meses):</strong> <span id="target3">0</span></p>
+                    <p><strong>Fondo Recomendado (6 meses):</strong> <span id="target6">0</span></p>
+                    <p><strong>Fondo Conservador (12 meses):</strong> <span id="target12">0</span></p>
+                </div>
+            </div>
+
+            <section class="info-section">
+                <h2>¿Por qué necesitas un fondo de emergencia?</h2>
+                <p>Tener liquidez disponible es la piedra angular de cualquier planificación financiera saludable, tanto si resides en Estados Unidos como en España. Imprevistos como reparaciones mayores, una visita médica inesperada o la pérdida repentina de ingresos pueden desestabilizar tus finanzas si no cuentas con un respaldo. En EE. UU., donde los deducibles médicos y los costos de salud son elevados, un fondo sólido es vital. En España, aunque la red de seguridad pública ofrece mayor cobertura, contar con ahorros propios garantiza tranquilidad ante periodos de desempleo prolongados o autónomos con ingresos variables.</p>
+
+                <h2>Preguntas Frecuentes (FAQ)</h2>
+                
+                <div class="faq-item">
+                    <h3>1. ¿Dónde debo guardar mi fondo de emergencia?</h3>
+                    <p>Debe estar en una cuenta de alta rentabilidad (High-Yield Savings Account en EE. UU. o cuenta remunerada en España) que te permita retirar el dinero de forma inmediata sin penalizaciones y sin riesgo de pérdida de capital en bolsa.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>2. ¿Cuántos meses de gastos debería ahorrar realmente?</h3>
+                    <p>Lo estándar son 6 meses. Sin embargo, si eres autónomo/freelance, tienes personas dependientes o trabajas en un sector con alta rotación, es aconsejable apuntar hacia los 9 o 12 meses de gastos esenciales.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>3. ¿Debo incluir gastos de ocio o suscripciones en este cálculo?</h3>
+                    <p>No. El fondo de emergencia está diseñado exclusivamente para cubrir <em>gastos esenciales</em> de supervivencia. Servicios de streaming, cenas fuera o compras de ropa no necesarios deben excluirse hasta recuperar la estabilidad financiera.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const currencySelect = document.getElementById('currency');
+        const housingInput = document.getElementById('housing');
+        const utilitiesInput = document.getElementById('utilities');
+        const foodInput = document.getElementById('food');
+        const transportInput = document.getElementById('transport');
+        const insuranceInput = document.getElementById('insurance');
+        const debtInput = document.getElementById('debt');
+        const otherInput = document.getElementById('other');
+
+        const monthlyTotalEl = document.getElementById('monthlyTotal');
+        const target3El = document.getElementById('target3');
+        const target6El = document.getElementById('target6');
+        const target12El = document.getElementById('target12');
+
+        function formatCurrency(amount, currency) {
+            return new Intl.NumberFormat(currency === 'USD' ? 'en-US' : 'es-ES', {
+                style: 'currency',
+                currency: currency,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function calculateEmergencyFund() {
+            const currency = currencySelect.value;
+            const housing = parseFloat(housingInput.value) || 0;
+            const utilities = parseFloat(utilitiesInput.value) || 0;
+            const food = parseFloat(foodInput.value) || 0;
+            const transport = parseFloat(transportInput.value) || 0;
+            const insurance = parseFloat(insuranceInput.value) || 0;
+            const debt = parseFloat(debtInput.value) || 0;
+            const other = parseFloat(otherInput.value) || 0;
+
+            const monthlyTotal = housing + utilities + food + transport + insurance + debt + other;
+
+            monthlyTotalEl.textContent = formatCurrency(monthlyTotal, currency);
+            target3El.textContent = formatCurrency(monthlyTotal * 3, currency);
+            target6El.textContent = formatCurrency(monthlyTotal * 6, currency);
+            target12El.textContent = formatCurrency(monthlyTotal * 12, currency);
+        }
+
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateEmergencyFund);
+            input.addEventListener('change', calculateEmergencyFund);
+        });
+
+        // Ejecutar al cargar la página
+        calculateEmergencyFund();
+    </script>
+</body>
+</html>
