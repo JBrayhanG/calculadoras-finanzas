@@ -37,9 +37,4 @@ jobs:
           fi
 
       - name: Desplegar web en vivo
-        id: deployment
-        uses: actions/deploy-pages@v4
-
-      - name: Desplegar web en vivo
-        id: deployment
         uses: actions/deploy-pages@v4
