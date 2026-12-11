@@ -32,7 +32,6 @@ jobs:
           git add .
           git diff --staged --quiet || git commit -m "Nueva calculadora financiera verificada por IA"
           git push
-          path: '.'
 
       - name: Desplegar web en vivo
         id: deployment
