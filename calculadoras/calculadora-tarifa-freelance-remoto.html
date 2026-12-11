@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tarifa por Hora Freelance</title>
+    <meta name="description" content="Calcula cuánto cobrar por hora en USD o EUR según tu meta mensual, vacaciones e impuestos estimados.">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="container">
+            <span class="brand">Calculadoras Financieras</span>
+            <a href="../index.html">← Todas las calculadoras</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <h1>Calculadora de Tarifa por Hora Freelance</h1>
+        <p>Establece una tarifa por hora rentable considerando tus gastos, impuestos y días de descanso, ideal tanto para profesionales independientes en Estados Unidos como en España y Latinoamérica.</p>
+
+        <div class="calc-box">
+            <div class="field">
+                <label for="currency">Moneda</label>
+                <select id="currency">
+                    <option value="USD">Dólares (USD $)</option>
+                    <option value="EUR">Euros (EUR €)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="monthlyGoal">Meta de Ingreso Neto Mensual</label>
+                <input type="number" id="monthlyGoal" value="3000" min="0" step="100">
+            </div>
+
+            <div class="field">
+                <label for="monthlyExpenses">Gastos Operativos Mensuales (Software, Internet, etc.)</label>
+                <input type="number" id="monthlyExpenses" value="300" min="0" step="50">
+            </div>
+
+            <div class="field">
+                <label for="vacationDays">Días de Vacaciones / Descanso al Año</label>
+                <input type="number" id="vacationDays" value="20" min="0" max="365">
+            </div>
+
+            <div class="field">
+                <label for="taxes">Estimación de Impuestos y Ahorro (%)</label>
+                <input type="number" id="taxes" value="25" min="0" max="100">
+            </div>
+
+            <div class="field">
+                <label for="hoursPerDay">Horas Productivas Billables por Día</label>
+                <input type="number" id="hoursPerDay" value="5" min="1" max="24">
+            </div>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <h2>Tarifa Recomendada</h2>
+            <p id="hourlyRateDisplay" style="font-size: 2rem; font-weight: bold; margin: 10px 0;">$0.00 / hora</p>
+            <p id="breakdownDisplay" style="font-size: 0.95rem; opacity: 0.8;"></p>
+        </div>
+
+        <section style="margin-top: 40px;">
+            <h2>Contexto y Guía para Freelancers</h2>
+            <p>Calcular cuánto cobrar por hora es uno de los mayores retos al iniciar como trabajador independiente. A diferencia de un empleo fijo, como freelancer debes cubrir tus propios beneficios: seguridad social, impuestos (como el self-employment tax en EE.UU. o la cuota de autónomos en España), días de vacaciones y el tiempo no remunerado que inviertes en buscar clientes o tareas administrativas.</p>
+            
+            <h3 style="margin-top: 25px;">Preguntas Frecuentes (FAQ)</h3>
+            
+            <h4>1. ¿Por qué se reducen las horas billables diarias en el cálculo?</h4>
+            <p>Es poco realista facturar las 8 horas de una jornada laboral completa. Entre reuniones, presupuestos, marketing y gestión administrativa, un freelancer suele dedicar entre 4 y 6 horas diarias al trabajo real para clientes.</p>
+
+            <h4>2. ¿Cómo influyen los impuestos en mi tarifa por hora?</h4>
+            <p>En países como Estados Unidos o España, los impuestos federales, estatales o locales y las cotizaciones a la seguridad social corren 100% por tu cuenta. Añadir un porcentaje de impuestos asegura que lo ingresado cubra tus obligaciones fiscales sin mermar tu sueldo neto.</p>
+
+            <h4>3. ¿Qué hago si mi tarifa resulta muy alta para el mercado actual?</h4>
+            <p>Puedes ajustar tus variables: reducir temporalmente los gastos operativos, buscar optimizar tus horas productivas diarias o considerar modelos de cobro por proyecto o valor en lugar de una tarifa puramente horaria.</p>
+        </section>
+    </main>
+
+    <script>
+        const currencySelect = document.getElementById('currency');
+        const monthlyGoalInput = document.getElementById('monthlyGoal');
+        const monthlyExpensesInput = document.getElementById('monthlyExpenses');
+        const vacationDaysInput = document.getElementById('vacationDays');
+        const taxesInput = document.getElementById('taxes');
+        const hoursPerDayInput = document.getElementById('hoursPerDay');
+
+        const hourlyRateDisplay = document.getElementById('hourlyRateDisplay');
+        const breakdownDisplay = document.getElementById('breakdownDisplay');
+
+        function calculateRate() {
+            const currency = currencySelect.value;
+            const monthlyGoal = parseFloat(monthlyGoalInput.value) || 0;
+            const monthlyExpenses = parseFloat(monthlyExpensesInput.value) || 0;
+            const vacationDays = parseFloat(vacationDaysInput.value) || 0;
+            const taxesPercent = parseFloat(taxesInput.value) || 0;
+            const hoursPerDay = parseFloat(hoursPerDayInput.value) || 1;
+
+            // Cálculo anual
+            const netAnnualGoal = monthlyGoal * 12;
+            const annualExpenses = monthlyExpenses * 12;
+            const totalBeforeTax = netAnnualGoal + annualExpenses;
+            
+            // Ajuste por impuestos (Ingreso bruto necesario)
+            const grossAnnualNeeded = totalBeforeTax / (1 - (taxesPercent / 100));
+
+            // Días laborables al año (52 semanas * 5 días = 260 días menos vacaciones)
+            const workingDaysPerYear = 260 - vacationDays;
+            const effectiveWorkingDays = workingDaysPerYear > 0 ? workingDaysPerYear : 1;
+
+            const totalAnnualHours = effectiveWorkingDays * hoursPerDay;
+            const hourlyRate = totalAnnualHours > 0 ? grossAnnualNeeded / totalAnnualHours : 0;
+
+            const symbol = currency === 'USD' ? '$' : '€';
+
+            hourlyRateDisplay.textContent = `${symbol}${hourlyRate.toFixed(2)} / hora`;
+            breakdownDisplay.textContent = `Ingreso bruto anual requerido: ${symbol}${grossAnnualNeeded.toLocaleString('es-ES', {maximumFractionDigits: 2})} (Estimado para ${totalAnnualHours.toLocaleString('es-ES')} horas billables al año).`;
+        }
+
+        [currencySelect, monthlyGoalInput, monthlyExpensesInput, vacationDaysInput, taxesInput, hoursPerDayInput].forEach(element => {
+            element.addEventListener('input', calculateRate);
+            element.addEventListener('change', calculateRate);
+        });
+
+        // Ejecutar al cargar
+        calculateRate();
+    </script>
+</body>
+</html>
