@@ -35,6 +35,3 @@ jobs:
             git pull --rebase origin main
             git push origin main
           fi
-
-      - name: Desplegar web en vivo
-        uses: actions/deploy-pages@v4
