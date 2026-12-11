@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Punto de Equilibrio para Negocios</title>
+    <meta name="description" content="Calcula cuántas unidades o servicios debes vender para cubrir costos fijos y variables.">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        /* Estilos base responsivos y limpios complementarios a ../styles.css */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .topbar {
+            background: #ffffff;
+            padding: 10px 20px;
+            border-bottom: 1px solid #e1e4e8;
+            margin-bottom: 20px;
+        }
+        .brand {
+            font-weight: bold;
+            text-decoration: none;
+            color: #0366d6;
+        }
+        .calc-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .field {
+            margin-bottom: 20px;
+        }
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .result-box {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .result-box h3 {
+            margin-top: 0;
+            color: #212529;
+        }
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #6c757d;
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid #e1e4e8;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #0366d6;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .content-section {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <a href="../index.html" class="brand">← Volver al inicio</a>
+    </div>
+
+    <div class="container">
+        <h1>Calculadora de Punto de Equilibrio</h1>
+        <p>Descubre con exactitud cuántas unidades o servicios debes vender para cubrir la totalidad de tus costos fijos y variables, alcanzando el punto donde tu negocio no genera pérdidas ni ganancias.</p>
+
+        <div class="calc-box">
+            <h2>Calculadora Interactiva</h2>
+            
+            <div class="field">
+                <label for="moneda">Moneda:</label>
+                <select id="moneda">
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="costosFijos">Costos Fijos Totales (al mes):</label>
+                <input type="number" id="costosFijos" placeholder="Ej. 2000" min="0" step="any">
+                <small style="color: #6c757d;">Gastos que pagas sin importar cuánto vendas (alquiler, salarios fijos, servicios).</small>
+            </div>
+
+            <div class="field">
+                <label for="precioVenta">Precio de Venta por Unidad / Servicio:</label>
+                <input type="number" id="precioVenta" placeholder="Ej. 50" min="0" step="any">
+            </div>
+
+            <div class="field">
+                <label for="costoVariable">Costo Variable por Unidad / Servicio:</label>
+                <input type="number" id="costoVariable" placeholder="Ej. 20" min="0" step="any">
+                <small style="color: #6c757d;">Gastos que cambian según cada unidad producida (materia prima, comisiones, empaque).</small>
+            </div>
+
+            <button type="button" id="calcularBtn" style="background: #0366d6; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 4px; cursor: pointer; width: 100%;">Calcular Punto de Equilibrio</button>
+
+            <div class="result-box" id="resultado" style="display: none;">
+                <h3>Resultados</h3>
+                <p id="resUnidades" style="font-size: 1.2rem; font-weight: bold;"></p>
+                <p id="resIngresos" style="font-size: 1.1rem;"></p>
+                <p id="resMargen" style="font-size: 0.95rem; color: #495057;"></p>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Aviso importante:</strong> Esta herramienta es puramente orientativa y matemática. No constituye asesoría financiera ni contable profesional. Te recomendamos consultar con un experto para la toma de decisiones fiscales o de inversión.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>¿Cómo funciona el Punto de Equilibrio?</h2>
+            <p>El punto de equilibrio es el volumen de ventas mínimo que una empresa necesita alcanzar para cubrir todos sus costos operativos. A partir de este punto, cada venta adicional genera beneficio bruto.</p>
+            
+            <h3>Fórmula matemática utilizada:</h3>
+            <p style="background: #f1f3f5; padding: 10px; border-radius: 4px; font-family: monospace; text-align: center;">
+                Punto de Equilibrio (Unidades) = Costos Fijos Totales ÷ (Precio de Venta Unitario - Costo Variable Unitario)
+            </p>
+
+            <h3>Ejemplo real:</h3>
+            <p>Imagina que abres una cafetería:</p>
+            <ul>
+                <li><strong>Costos Fijos:</strong> 3,000 USD (Alquiler del local, salarios fijos, internet).</li>
+                <li><strong>Precio de Venta por Café:</strong> 5 USD.</li>
+                <li><strong>Costo Variable por Café:</strong> 2 USD (Café, vaso, leche, servilleta).</li>
+            </ul>
+            <p>Aplicando la fórmula: 3,000 ÷ (5 - 2) = 3,000 ÷ 3 = <strong>1,000 tazas de café</strong> al mes.</p>
+            <p>Necesitas vender al menos 1,000 tazas mensuales (equivalentes a 5,000 USD en ingresos) para no tener pérdidas.</p>
+        </div>
+
+        <footer>
+            <a href="../privacidad.html">Política de Privacidad</a> | 
+            <a href="../terminos.html">Términos y Condiciones</a> | 
+            <a href="../contacto.html">Contacto</a>
+            <p style="margin-top: 15px; color: #6c757d;">© 2023 Calculadora de Negocios. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('calcularBtn').addEventListener('click', function() {
+            const monedaSimbolo = document.getElementById('moneda').value === 'USD' ? '$' : '€';
+            const costosFijos = parseFloat(document.getElementById('costosFijos').value);
+            const precioVenta = parseFloat(document.getElementById('precioVenta').value);
+            const costoVariable = parseFloat(document.getElementById('costoVariable').value);
+
+            const resDiv = document.getElementById('resultado');
+            const resUnidades = document.getElementById('resUnidades');
+            const resIngresos = document.getElementById('resIngresos');
+            const resMargen = document.getElementById('resMargen');
+
+            if (isNaN(costosFijos) || isNaN(precioVenta) || isNaN(costoVariable)) {
+                alert('Por favor, completa todos los campos con números válidos.');
+                resDiv.style.display = 'none';
+                return;
+            }
+
+            if (costosFijos < 0 || precioVenta < 0 || costoVariable < 0) {
+                alert('Los valores no pueden ser negativos.');
+                resDiv.style.display = 'none';
+                return;
+            }
+
+            const margenContribucion = precioVenta - costoVariable;
+
+            if (margenContribucion <= 0) {
+                alert('El precio de venta por unidad debe ser mayor que el costo variable unitario para poder calcular el punto de equilibrio.');
+                resDiv.style.display = 'none';
+                return;
+            }
+
+            const puntoEquilibrioUnidades = costosFijos / margenContribucion;
+            const ingresosEquilibrio = puntoEquilibrioUnidades * precioVenta;
+
+            resUnidades.textContent = `Debes vender: ${Math.ceil(puntoEquilibrioUnidades)} unidades/servicios`;
+            resIngresos.textContent = `Ingresos necesarios: ${monedaSimbolo}${ingresosEquilibrio.toFixed(2)}`;
+            resMargen.textContent = `Margen de contribución por unidad: ${monedaSimbolo}${margenContribucion.toFixed(2)}`;
+
+            resDiv.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
