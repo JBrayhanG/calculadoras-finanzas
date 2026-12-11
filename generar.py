@@ -46,13 +46,30 @@ def limpiar_html(texto):
 
 
 def asegurar_adsense(html):
-    if "ca-pub-2317292521938938" in html:
-        return html
+    # Elimina variantes rotas o con formato markdown si el modelo las hubiera copiado
+    html = re.sub(
+        r'<script[^>]*googlesyndication\.com/pagead/js/adsbygoogle\.js[^>]*>.*?</script>',
+        "",
+        html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
     if re.search(r"</head>", html, flags=re.IGNORECASE):
-        return re.sub(r"</head>", f"  {ADSENSE_SCRIPT}\n</head>", html, count=1, flags=re.IGNORECASE)
-    if re.search(r"<body[^>]*>", html, flags=re.IGNORECASE):
-        return re.sub(r"(<body[^>]*>)", rf"{ADSENSE_SCRIPT}\n\1", html, count=1, flags=re.IGNORECASE)
-    return f"{ADSENSE_SCRIPT}\n{html}"
+        return re.sub(
+            r"</head>",
+            f"  {ADSENSE_SCRIPT}\n</head>",
+            html,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    if re.search(r"<head[^>]*>", html, flags=re.IGNORECASE):
+        return re.sub(
+            r"(<head[^>]*>)",
+            rf"\1\n  {ADSENSE_SCRIPT}",
+            html,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    return f"<head>\n  {ADSENSE_SCRIPT}\n</head>\n{html}"
 
 
 os.makedirs("calculadoras", exist_ok=True)
