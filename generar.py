@@ -1,9 +1,9 @@
-import os, json, re, urllib.request
+import os, json, re, urllib.request, urllib.error
 from datetime import date
 
-API_KEY = os.environ["GEMINI_API_KEY"]
-MODEL = "gemini-2.5-flash"
-BASE_URL = "https://tu-usuario.github.io/calculadoras-finanzas"  # Cámbialo por tu URL real de GitHub Pages
+API_KEY = os.environ["GEMINI_API_KEY"].strip()
+MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]
+BASE_URL = "https://JBrayhanG.github.io/calculadoras-finanzas"
 
 TEMAS = [
     ("calculadora-hipoteca-eeuu-espana.html", "Calculadora de Cuota Hipotecaria (USD y EUR)", "Calcula el pago mensual de una hipoteca fija, intereses totales y tabla resumen para compradores en EE. UU. y España."),
@@ -17,15 +17,23 @@ TEMAS = [
 ]
 
 def llamar_gemini(prompt):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
-    data = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        res = json.loads(resp.read().decode("utf-8"))
-        return res["candidates"][0]["content"]["parts"][0]["text"]
+    ultimo_error = None
+    for modelo in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={API_KEY}"
+        data = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+        req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+                return res["candidates"][0]["content"]["parts"][0]["text"]
+        except urllib.error.HTTPError as e:
+            cuerpo = e.read().decode("utf-8", errors="replace")
+            print(f"Error HTTP {e.code} con modelo {modelo}: {cuerpo}")
+            ultimo_error = e
+    raise ultimo_error
 
 def limpiar_html(texto):
-    texto = re.sub(r"^```html\s*", "", texto.strip())
+    texto = re.sub(r"^```(?:html)?\s*", "", texto.strip())
     texto = re.sub(r"\s*```$", "", texto.strip())
     return texto
 
