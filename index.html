@@ -3,96 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FinanzasCalc</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>JBrayhanG — Proyectos y Calculadoras Financieras</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938"
        crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    a { color: #38bdf8; }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container">
-      <a href="index.html" class="brand">FinanzasCalc</a>
-      <nav>
-        <a href="index.html">Inicio</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
-    </div>
-  </header>
+  <h1>JBrayhanG</h1>
+  <p>Sitio principal del proyecto y herramientas financieras.</p>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Calculadoras Financieras en Español</h1>
-      <p>Herramientas prácticas y gratuitas adaptadas a dólares (USD) y euros (EUR) para planificación financiera en Estados Unidos y España.</p>
-      <input type="search" id="buscador" placeholder="Buscar calculadora (ej. ahorro, hipoteca, freelance, remesas)..." aria-label="Buscar calculadora">
-    </section>
-
-    <!-- ESPACIO RESERVADO ADSENSE SUPERIOR -->
-
-    <section>
-      <h2>Herramientas Disponibles</h2>
-      <div id="lista-calculadoras" class="grid">
-        <!-- INICIO_TARJETAS -->
-        <a class="card" href="calculadoras/interes-compuesto.html">
-          <h3>Calculadora de Interés Compuesto (USD / EUR)</h3>
-          <p>Proyecta el crecimiento de tus ahorros e inversiones con aportes mensuales en dólares o euros.</p>
-        </a>
-        <a class="card" href="calculadoras/calculadora-hipoteca-eeuu-espana.html">
-          <h3>Calculadora de Cuota Hipotecaria (USD y EUR)</h3>
-          <p>Calcula el pago mensual de una hipoteca fija, intereses totales y tabla resumen para compradores en EE. UU. y España.</p>
-        </a>
-        <a class="card" href="calculadoras/calculadora-tarifa-freelance-remoto.html">
-          <h3>Calculadora de Tarifa por Hora Freelance</h3>
-          <p>Calcula cuánto cobrar por hora en USD o EUR según tu meta mensual, vacaciones e impuestos estimados.</p>
-        </a>
-        <a class="card" href="calculadoras/calculadora-fondo-emergencia.html">
-          <h3>Calculadora de Fondo de Emergencia</h3>
-          <p>Determina cuánto ahorrar para cubrir de 3 a 12 meses de gastos esenciales en EE. UU. o España.</p>
-        </a>
-        <a class="card" href="calculadoras/calculadora-amortizacion-prestamo.html">
-          <h3>Calculadora de Préstamo Personal y Cuotas</h3>
-          <p>Simula la cuota mensual y el costo total de financiación de un préstamo en USD o EUR.</p>
-        </a>
-        <a class="card" href="calculadoras/calculadora-roi-inversion.html">
-          <h3>Calculadora de Retorno de Inversión (ROI)</h3>
-          <p>Mide la rentabilidad neta y el porcentaje de ganancia de cualquier inversión o proyecto.</p>
-        </a>
-        <a class="card" href="calculadoras/calculadora-ahorro-jubilacion.html">
-          <h3>Calculadora de Ahorro para el Retiro / Jubilación</h3>
-          <p>Estima el capital acumulado a largo plazo para planes tipo 401(k), IRA o planes de pensiones.</p>
-        </a>
-        <a class="card" href="calculadoras/calculadora-punto-equilibrio.html">
-          <h3>Calculadora de Punto de Equilibrio para Negocios</h3>
-          <p>Calcula cuántas unidades o servicios debes vender para cubrir costos fijos y variables.</p>
-        </a>
-        <!-- FIN_TARJETAS -->
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p>© 2026 FinanzasCalc — Herramientas informativas de cálculo financiero.</p>
-      <div class="footer-links">
-        <a href="politica-privacidad.html">Política de Privacidad</a>
-        <a href="aviso-legal.html">Aviso Legal</a>
-        <a href="contacto.html">Contacto</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const input = document.getElementById('buscador');
-    const cards = () => document.querySelectorAll('#lista-calculadoras .card');
-    input.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase();
-      cards().forEach(c => {
-        c.style.display = c.textContent.toLowerCase().includes(q) ? 'block' : 'none';
-      });
-    });
-  </script>
-</body>
-</html>
-    });
-  </script>
+  <div class="card">
+    <h2>Calculadoras Financieras</h2>
+    <p>Accede a las herramientas en USD y EUR:</p>
+    <p><a href="https://JBrayhanG.github.io/calculadoras-finanzas/">Ir a Calculadoras Financieras</a></p>
+  </div>
 </body>
 </html>
