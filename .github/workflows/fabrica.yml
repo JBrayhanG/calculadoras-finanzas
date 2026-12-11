@@ -2,13 +2,11 @@ name: Fabrica Automatica de Calculadoras
 
 on:
   schedule:
-    - cron: '0 */12 * * *' # Ejecuta automáticamente cada 12 horas en la nube
-  workflow_dispatch: # También te permite ejecutarlo con 1 clic cuando quieras probarlo
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   generar-y-publicar:
@@ -34,10 +32,6 @@ jobs:
           git add .
           git diff --staged --quiet || git commit -m "Nueva calculadora financiera verificada por IA"
           git push
-
-      - name: Subir artefacto a GitHub Pages
-        uses: actions/upload-pages-artifact@v3
-        with:
           path: '.'
 
       - name: Desplegar web en vivo
