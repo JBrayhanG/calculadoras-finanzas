@@ -1,0 +1,49 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0f766e;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+.topbar .container { display: flex; justify-content: space-between; align-items: center; }
+.brand { font-weight: 700; font-size: 1.2rem; color: var(--primary); text-decoration: none; }
+nav a { margin-left: 1rem; color: var(--muted); text-decoration: none; }
+.hero { padding: 2.5rem 0 1.5rem; text-align: center; }
+.hero h1 { margin-bottom: 0.5rem; font-size: 2rem; }
+.hero p { color: var(--muted); max-width: 640px; margin: 0 auto 1.25rem; }
+#buscador {
+  width: 100%; max-width: 520px; padding: 0.75rem 1rem;
+  border: 1px solid var(--border); border-radius: 8px; font-size: 1rem;
+}
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem; margin: 1.25rem 0 2.5rem;
+}
+.card, .calc-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.25rem; text-decoration: none; color: inherit;
+}
+.card:hover { border-color: var(--primary); }
+.card h3 { margin-top: 0; color: var(--primary); font-size: 1.1rem; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.field input, .field select {
+  width: 100%; padding: 0.65rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem;
+}
+.result-box {
+  background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px;
+  padding: 1rem; margin-top: 1rem; font-weight: 600;
+}
+.footer { border-top: 1px solid var(--border); background: var(--surface); padding: 1.5rem 0; margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
+.footer-links a { margin-right: 1rem; color: var(--muted); }
