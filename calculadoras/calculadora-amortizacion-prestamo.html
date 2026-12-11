@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Préstamo Personal y Cuotas</title>
+    <meta name="description" content="Simula la cuota mensual y el costo total de financiación de un préstamo en USD o EUR.">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="topbar">
+        <a href="../index.html">← Todas las calculadoras</a>
+        <span class="brand">FinanzasApp</span>
+    </div>
+
+    <div class="container">
+        <h1>Calculadora de Préstamo Personal y Cuotas</h1>
+        <p>Estima de forma rápida y sencilla cuánto pagarás cada mes por tu préstamo personal, adaptado tanto para tus finanzas en Estados Unidos como en España.</p>
+
+        <div class="calc-box">
+            <div class="field">
+                <label for="currency">Moneda</label>
+                <select id="currency">
+                    <option value="USD">Dólares (USD $)</option>
+                    <option value="EUR">Euros (EUR €)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="amount">Monto del Préstamo</label>
+                <input type="number" id="amount" value="10000" min="100" step="100">
+            </div>
+
+            <div class="field">
+                <label for="rate">Tasa de Interés Anual (APR / TIN %)</label>
+                <input type="number" id="rate" value="7.5" min="0.1" max="100" step="0.1">
+            </div>
+
+            <div class="field">
+                <label for="term">Plazo (en meses)</label>
+                <input type="number" id="term" value="36" min="1" max="360" step="1">
+            </div>
+
+            <div class="result-box">
+                <h3>Resultados Estimados</h3>
+                <p>Cuota Mensual: <strong id="monthlyPayment">0.00</strong></p>
+                <p>Total de Intereses: <strong id="totalInterest">0.00</strong></p>
+                <p>Costo Total del Préstamo: <strong id="totalPayment">0.00</strong></p>
+            </div>
+        </div>
+
+        <section style="margin-top: 40px;">
+            <h2>Contexto y Funcionamiento del Préstamo Personal</h2>
+            <p>Ya te encuentres en Estados Unidos evaluando un préstamo personal en dólares (USD) o en España calculando un financiamiento en euros (EUR), entender las condiciones del mercado es fundamental. En EE. UU., las entidades financieras suelen regirse por el APR (Annual Percentage Rate), que incluye comisiones, mientras que en España e Hispanoamérica es común el uso del TIN y la TAE. Esta herramienta te permite proyectar tus pagos mensuales mediante el sistema de amortización francés, asegurando que conozcas de antemano el impacto en tu presupuesto.</p>
+            
+            <h3>Preguntas Frecuentes (FAQ)</h3>
+            
+            <h4>1. ¿Qué diferencia hay entre la tasa de interés y el costo total?</h4>
+            <p>La tasa de interés es el porcentaje que cobra la entidad por prestarte el dinero sobre el saldo pendiente. El costo total incluye el capital solicitado más la suma de todos los intereses acumulados durante la vida del préstamo.</p>
+
+            <h4>2. ¿Puedo realizar pagos anticipados para reducir la cuota o el plazo?</h4>
+            <p>Por lo general, la mayoría de los bancos permiten amortizaciones o pagos adelantados. Dependiendo de las cláusulas de tu contrato en EE. UU. o España, podrás elegir si deseas reducir la cuota mensual manteniendo el plazo, o acortar el plazo reduciendo los intereses totales.</p>
+
+            <h4>3. ¿Cómo afecta el plazo del préstamo a mis finanzas?</h4>
+            <p>Un plazo más largo reduce la cuota mensual, facilitando el flujo de caja a corto plazo, pero incrementa significativamente el monto total de los intereses pagados al final. Un plazo más corto implica cuotas más altas, pero un ahorro considerable en la financiación.</p>
+        </section>
+    </div>
+
+    <script>
+        function calculateLoan() {
+            const currencySelect = document.getElementById('currency').value;
+            const principal = parseFloat(document.getElementById('amount').value);
+            const annualRate = parseFloat(document.getElementById('rate').value);
+            const months = parseInt(document.getElementById('term').value);
+
+            const monthlyPaymentEl = document.getElementById('monthlyPayment');
+            const totalInterestEl = document.getElementById('totalInterest');
+            const totalPaymentEl = document.getElementById('totalPayment');
+
+            if (isNaN(principal) || isNaN(annualRate) || isNaN(months) || principal <= 0 || months <= 0) {
+                const symbol = currencySelect === 'USD' ? '$' : '€';
+                monthlyPaymentEl.textContent = symbol + '0.00';
+                totalInterestEl.textContent = symbol + '0.00';
+                totalPaymentEl.textContent = symbol + '0.00';
+                return;
+            }
+
+            const monthlyRate = (annualRate / 100) / 12;
+            let monthlyPayment = 0;
+
+            if (monthlyRate === 0) {
+                monthlyPayment = principal / months;
+            } else {
+                monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+            }
+
+            const totalPayment = monthlyPayment * months;
+            const totalInterest = totalPayment - principal;
+
+            const symbol = currencySelect === 'USD' ? '$' : '€';
+            
+            monthlyPaymentEl.textContent = symbol + monthlyPayment.toFixed(2);
+            totalInterestEl.textContent = symbol + totalInterest.toFixed(2);
+            totalPaymentEl.textContent = symbol + totalPayment.toFixed(2);
+        }
+
+        document.getElementById('currency').addEventListener('change', calculateLoan);
+        document.getElementById('amount').addEventListener('input', calculateLoan);
+        document.getElementById('rate').addEventListener('input', calculateLoan);
+        document.getElementById('term').addEventListener('input', calculateLoan);
+
+        // Ejecutar al cargar la página
+        calculateLoan();
+    </script>
+</body>
+</html>
