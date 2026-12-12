@@ -3,8 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Retorno de Inversión (ROI)</title>
-    <meta name="description" content="Mide la rentabilidad neta y el porcentaje de ganancia de cualquier inversión o proyecto.">
+    <title>Calculadora de Retorno de Inversión (ROI) | Rentabilidad y Beneficio Neto</title>
+    <meta name="description" content="Calcula el ROI en porcentaje y el beneficio neto de cualquier inversión o proyecto en USD o EUR según inversión inicial e ingresos totales.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-roi-inversion.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Calculadora de Retorno de Inversión (ROI)">
+    <meta property="og:description" content="Mide el retorno de inversión (ROI) y el beneficio neto de tus proyectos o campañas en dólares o euros.">
+    <meta property="og:url" content="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-roi-inversion.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Calculadora de Retorno de Inversión (ROI)",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "url": "https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-roi-inversion.html"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Cómo se calcula exactamente el ROI?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La fórmula estándar es ROI = ((Ingresos Totales - Inversión Inicial) / Inversión Inicial) x 100. El resultado se expresa en porcentaje."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué se considera un buen ROI?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Depende de la industria, el plazo y el nivel de riesgo. Un ROI superior al 0% indica ganancia neta, mientras que en inversiones o proyectos de largo plazo un retorno anual de entre el 7% y el 15% suele considerarse sólido."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿El ROI tiene en cuenta el factor tiempo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "El ROI básico no mide cuánto tiempo tomó generar el retorno, por lo que conviene complementarlo con el plazo del proyecto o con una tasa anualizada al comparar opciones de distinta duración."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938" crossorigin="anonymous"></script>
+
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -44,14 +104,17 @@
         </div>
 
         <section class="explanation" style="margin-top: 30px;">
-            <h2>Entender el ROI en tus proyectos financieros</h2>
+            <h2>Ejemplo Práctico de Cálculo de ROI</h2>
+            <p>Si inviertes <strong>$10,000</strong> en un proyecto o campaña y obtienes <strong>$15,000</strong> en ingresos totales, tu beneficio neto es de <strong>+$5,000.00</strong> ($15,000 − $10,000) y tu ROI es del <strong>50.00%</strong> ($5,000 ÷ $10,000 × 100). Si los ingresos fueran de $8,000, el beneficio neto sería <strong>-$2,000.00</strong> y el ROI sería <strong>-20.00%</strong>.</p>
+
+            <h2 style="margin-top: 25px;">Entender el ROI en tus proyectos financieros</h2>
             <p>El Retorno de Inversión (ROI) es una métrica fundamental utilizada tanto por inversores en Estados Unidos como en España para evaluar la eficiencia de una inversión. Ya sea que estés lanzando un negocio, invirtiendo en bienes raíces o analizando campañas de marketing, conocer el ROI te permite saber exactamente cuánto dinero estás ganando en relación con el capital arriesgado.</p>
-            <p>Para los hispanohablantes en EE. UU., esta herramienta es vital para calcular la rentabilidad de pequeños negocios y bienes raíces (*real estate*), mientras que en España resulta igualmente indispensable para autónomos y PYMES que buscan optimizar sus presupuestos y medir la ganancia neta (*beneficio neto*) frente a los costes iniciales.</p>
+            <p>Para los hispanohablantes en EE. UU., esta herramienta es vital para calcular la rentabilidad de pequeños negocios y bienes raíces (<em>real estate</em>), mientras que en España resulta igualmente indispensable para autónomos y PYMES que buscan optimizar sus presupuestos y medir la ganancia neta (<em>beneficio neto</em>) frente a los costes iniciales.</p>
 
             <h3>Preguntas Frecuentes (FAQ)</h3>
             <div class="faq-item" style="margin-bottom: 15px;">
                 <strong>¿Cómo se calcula exactamente el ROI?</strong>
-                <p>La fórmula estándar es: $\text{ROI} = \frac{\text{Ingresos Totales} - \text{Inversión Inicial}}{\text{Inversión Inicial}} \times 100$. El resultado se expresa en porcentaje.</p>
+                <p>La fórmula estándar es: <strong>ROI = [(Ingresos Totales − Inversión Inicial) ÷ Inversión Inicial] × 100</strong>. El resultado se expresa en porcentaje.</p>
             </div>
             <div class="faq-item" style="margin-bottom: 15px;">
                 <strong>¿Qué se considera un buen ROI?</strong>
@@ -73,8 +136,8 @@
 
         function calculateROI() {
             const currency = currencySelect.value === 'USD' ? '$' : '€';
-            const investment = parseFloat(investmentInput.value) || 0;
-            const revenue = parseFloat(revenueInput.value) || 0;
+            const investment = Math.max(0, parseFloat(investmentInput.value) || 0);
+            const revenue = Math.max(0, parseFloat(revenueInput.value) || 0);
 
             const profit = revenue - investment;
             let roi = 0;
