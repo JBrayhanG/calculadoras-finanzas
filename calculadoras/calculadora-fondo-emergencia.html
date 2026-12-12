@@ -3,8 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Fondo de Emergencia</title>
-    <meta name="description" content="Determina cuánto ahorrar para cubrir de 3 a 12 meses de gastos esenciales en EE. UU. o España.">
+    <title>Calculadora de Fondo de Emergencia | 3, 6 y 12 Meses en USD y EUR</title>
+    <meta name="description" content="Calcula cuánto ahorrar para tu fondo de emergencia según tus gastos esenciales mensuales en USD o EUR: metas a 3, 6 y 12 meses con ejemplo y FAQ.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-fondo-emergencia.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Calculadora de Fondo de Emergencia">
+    <meta property="og:description" content="Determina el colchón financiero ideal para cubrir de 3 a 12 meses de gastos esenciales en dólares o euros.">
+    <meta property="og:url" content="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-fondo-emergencia.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Calculadora de Fondo de Emergencia",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "url": "https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-fondo-emergencia.html"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Dónde debo guardar mi fondo de emergencia?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Debe estar en una cuenta líquida y segura, como una cuenta de alta rentabilidad o cuenta remunerada, que te permita retirar el dinero de forma inmediata sin penalizaciones ni riesgo de pérdida de capital en bolsa."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cuántos meses de gastos debería ahorrar realmente?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Lo estándar son 6 meses de gastos esenciales. Si eres autónomo o freelancer, tienes personas dependientes o tus ingresos son variables, conviene apuntar a 9 o 12 meses."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Debo incluir gastos de ocio o suscripciones en este cálculo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. El fondo de emergencia se calcula sobre gastos esenciales de vivienda, alimentación, servicios básicos, transporte, seguros y deudas mínimas."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938" crossorigin="anonymous"></script>
+
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -70,6 +130,10 @@
             </div>
 
             <section class="info-section">
+                <h2>Ejemplo de Cálculo y Cómo Construirlo</h2>
+                <p>Si tus gastos esenciales suman <strong>$2,600 al mes</strong> (por ejemplo, $1,200 de vivienda, $250 de servicios, $400 de alimentación, $300 de transporte, $200 de seguros, $150 de deuda mínima y $100 en otros esenciales), tu meta básica de <strong>3 meses es $7,800</strong>, la recomendada de <strong>6 meses es $15,600</strong> y la conservadora de <strong>12 meses es $31,200</strong>.</p>
+                <p>Si aún no tienes el fondo completo, empieza fijando un primer objetivo de 1 mes o $1,000, automatiza un aporte cada cobro y destina ingresos extra (bonos, devoluciones o ventas puntuales) hasta alcanzar tu meta de 3 a 6 meses.</p>
+
                 <h2>¿Por qué necesitas un fondo de emergencia?</h2>
                 <p>Tener liquidez disponible es la piedra angular de cualquier planificación financiera saludable, tanto si resides en Estados Unidos como en España. Imprevistos como reparaciones mayores, una visita médica inesperada o la pérdida repentina de ingresos pueden desestabilizar tus finanzas si no cuentas con un respaldo. En EE. UU., donde los deducibles médicos y los costos de salud son elevados, un fondo sólido es vital. En España, aunque la red de seguridad pública ofrece mayor cobertura, contar con ahorros propios garantiza tranquilidad ante periodos de desempleo prolongados o autónomos con ingresos variables.</p>
 
@@ -77,7 +141,7 @@
                 
                 <div class="faq-item">
                     <h3>1. ¿Dónde debo guardar mi fondo de emergencia?</h3>
-                    <p>Debe estar en una cuenta de alta rentabilidad (High-Yield Savings Account en EE. UU. o cuenta remunerada en España) que te permita retirar el dinero de forma inmediata sin penalizaciones y sin riesgo de pérdida de capital en bolsa.</p>
+                    <p>Debe estar en una cuenta de alta rentabilidad (High-Yield Savings Account en EE. UU. o cuenta remunerada en España) que te permita retirar el dinero de forma inmediata sin penalizaciones ni riesgo de pérdida de capital en bolsa.</p>
                 </div>
 
                 <div class="faq-item">
@@ -118,13 +182,13 @@
 
         function calculateEmergencyFund() {
             const currency = currencySelect.value;
-            const housing = parseFloat(housingInput.value) || 0;
-            const utilities = parseFloat(utilitiesInput.value) || 0;
-            const food = parseFloat(foodInput.value) || 0;
-            const transport = parseFloat(transportInput.value) || 0;
-            const insurance = parseFloat(insuranceInput.value) || 0;
-            const debt = parseFloat(debtInput.value) || 0;
-            const other = parseFloat(otherInput.value) || 0;
+            const housing = Math.max(0, parseFloat(housingInput.value) || 0);
+            const utilities = Math.max(0, parseFloat(utilitiesInput.value) || 0);
+            const food = Math.max(0, parseFloat(foodInput.value) || 0);
+            const transport = Math.max(0, parseFloat(transportInput.value) || 0);
+            const insurance = Math.max(0, parseFloat(insuranceInput.value) || 0);
+            const debt = Math.max(0, parseFloat(debtInput.value) || 0);
+            const other = Math.max(0, parseFloat(otherInput.value) || 0);
 
             const monthlyTotal = housing + utilities + food + transport + insurance + debt + other;
 
