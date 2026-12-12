@@ -3,8 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Cuota Hipotecaria (USD y EUR)</title>
-    <meta name="description" content="Calcula el pago mensual de una hipoteca fija, intereses totales y tabla resumen para compradores en EE. UU. y España.">
+    <title>Calculadora de Cuota Hipotecaria (USD y EUR) | Simulador de Hipoteca</title>
+    <meta name="description" content="Calcula el pago mensual de una hipoteca fija, monto del préstamo, intereses totales y costo total en USD o EUR para EE. UU. y España.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-hipoteca-eeuu-espana.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Calculadora de Cuota Hipotecaria (USD y EUR)">
+    <meta property="og:description" content="Estima tu cuota hipotecaria mensual, intereses totales y costo de financiación en dólares o euros.">
+    <meta property="og:url" content="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-hipoteca-eeuu-espana.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Calculadora de Cuota Hipotecaria",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "url": "https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-hipoteca-eeuu-espana.html"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué incluye la cuota mensual calculada aquí?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Muestra estrictamente el capital e intereses (principal e interés). No incluye seguros de hogar, impuestos sobre la propiedad, seguro hipotecario ni gastos o impuestos de compraventa."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Es mejor una hipoteca a tasa fija o variable?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Una hipoteca a tasa fija mantiene constante la cuota de capital e intereses durante todo el plazo, mientras que una variable puede variar según índices de referencia del mercado."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo puedo reducir el pago mensual de mi hipoteca?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Puedes reducir la cuota aumentando el pago inicial o entrada, negociando o comparando una tasa de interés más baja, o ampliando el plazo de amortización (aunque un plazo mayor incrementa los intereses totales)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938" crossorigin="anonymous"></script>
+
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -58,7 +118,10 @@
         </div>
 
         <section style="margin-top: 40px;">
-            <h2>Guía rápida para compradores en EE. UU. y España</h2>
+            <h2>Ejemplo Práctico de Cálculo Hipotecario</h2>
+            <p>Si el precio de la vivienda es de <strong>$300,000</strong>, aportas un pago inicial de <strong>$60,000</strong> (20%) y financias los <strong>$240,000</strong> restantes a <strong>30 años</strong> (360 cuotas) con una tasa fija anual del <strong>5.5%</strong>, la cuota mensual estimada de capital e intereses es de <strong>$1,362.86</strong>, con un total de intereses aproximado de <strong>$250,629.60</strong> y un costo total de financiación cercano a <strong>$490,629.60</strong>.</p>
+
+            <h2 style="margin-top: 30px;">Guía rápida para compradores en EE. UU. y España</h2>
             <p>Comprar una vivienda requiere entender cómo funciona la financiación a tipo fijo. En Estados Unidos, los plazos habituales son a 30 y 15 años, y frecuentemente se incluye el impuesto sobre la propiedad (property tax) y el seguro hipotecario (PMI) si el pago inicial es menor al 20%. En España, lo más común son los préstamos a 25 o 30 años, donde los tipos pueden ser fijos o variables (Euríbor + diferencial), y se deben contemplar los gastos e impuestos de compraventa (IVA/ITP y actos jurídicos documentados), los cuales usualmente no financia el banco.</p>
 
             <h3>Preguntas Frecuentes (FAQ)</h3>
@@ -75,7 +138,7 @@
     </main>
 
     <footer style="text-align: center; margin: 40px 0; font-size: 0.9rem; color: #666;">
-        <p>&copy; 2025 FinanzasNet. Herramienta de estimación financiera orientada a la planificación.</p>
+        <p>&copy; 2026 FinanzasNet. Herramienta de estimación financiera orientada a la planificación.</p>
     </footer>
 
     <script>
@@ -93,10 +156,10 @@
         function calcularHipoteca() {
             const simbolo = monedaSelect.options[monedaSelect.selectedIndex].getAttribute('data-simbolo');
             
-            const precioPropiedad = parseFloat(montoInput.value) || 0;
-            const pagoInicial = parseFloat(pagoInicialInput.value) || 0;
-            const tasaAnual = parseFloat(interesInput.value) || 0;
-            const anos = parseFloat(plazoInput.value) || 0;
+            const precioPropiedad = Math.max(0, parseFloat(montoInput.value) || 0);
+            const pagoInicial = Math.max(0, parseFloat(pagoInicialInput.value) || 0);
+            const tasaAnual = Math.max(0, parseFloat(interesInput.value) || 0);
+            const anos = Math.max(0, parseFloat(plazoInput.value) || 0);
 
             const principal = Math.max(0, precioPropiedad - pagoInicial);
             const meses = anos * 12;
