@@ -3,9 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Ahorro para el Retiro / Jubilación</title>
-    <meta name="description" content="Estima el capital acumulado a largo plazo para planes tipo 401(k), IRA o planes de pensiones.">
-    
+    <title>Calculadora de Ahorro para el Retiro / Jubilación | 401(k) e IRA</title>
+    <meta name="description" content="Estima el capital acumulado para tu jubilación o retiro en USD o EUR con interés compuesto y aportes mensuales. Ideal para planes tipo 401(k), IRA o pensiones.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-ahorro-jubilacion.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Calculadora de Ahorro para el Retiro / Jubilación">
+    <meta property="og:description" content="Calcula tu capital estimado para el retiro según tu edad, ahorro actual, aporte mensual y rentabilidad anual.">
+    <meta property="og:url" content="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-ahorro-jubilacion.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Calculadora de Ahorro para el Retiro / Jubilación",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "url": "https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-ahorro-jubilacion.html"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué rentabilidad anual se suele usar como referencia para el retiro?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "En horizontes largos de inversión diversificada suele usarse entre un 5% y un 8% anual como referencia orientativa, aunque los rendimientos reales varían según el mercado y el perfil de riesgo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Por qué importa empezar a ahorrar para la jubilación temprano?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Cuantos más años tenga tu capital para acumular intereses compuestos, mayor es el efecto de bola de nieve sobre los rendimientos reinvertidos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿El resultado incluye la inflación o los impuestos al retiro?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. La proyección muestra el capital nominal estimado antes de impuestos o ajuste por inflación, por lo que conviene considerar el poder adquisitivo futuro."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <!-- Script de AdSense requerido -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938" crossorigin="anonymous"></script>
     
@@ -163,7 +220,7 @@
                 <label for="tasaInteres">Rentabilidad Anual Estimada (%):</label>
                 <input type="number" id="tasaInteres" value="7" min="0" max="30" step="0.1">
             </div>
-            <button class="calc-btn" onclick="calcularRetiro()">Calcular Capital Acumulado</button>
+            <button type="button" class="calc-btn" onclick="calcularRetiro()">Calcular Capital Acumulado</button>
 
             <div id="resultado" class="result-box" style="display: none;">
                 <h3>Resultados Estimados</h3>
@@ -189,6 +246,16 @@
                 <li><strong>Aportaciones totales:</strong> Más de 136,000 aportados por ti.</li>
                 <li><strong>Capital final estimado:</strong> Superará los 500,000 gracias al poder multiplicador del interés compuesto a largo plazo.</li>
             </ul>
+
+            <h3>Preguntas Frecuentes sobre Ahorro para el Retiro</h3>
+            <h4>1. ¿Qué rentabilidad anual se suele usar como referencia?</h4>
+            <p>En horizontes largos de inversión diversificada suele usarse entre un 5% y un 8% anual como referencia orientativa, aunque los rendimientos reales dependen del tipo de activos, comisiones y volatilidad del mercado.</p>
+
+            <h4>2. ¿Qué pasa si empiezo a ahorrar después de los 35 o 40 años?</h4>
+            <p>El horizonte de capitalización es más corto, por lo que para alcanzar una misma meta suele requerirse un aporte mensual mayor o un ahorro inicial más alto.</p>
+
+            <h4>3. ¿La calculadora descuenta impuestos o inflación?</h4>
+            <p>No. El cálculo muestra el monto nominal acumulado antes de impuestos al retiro o ajuste por inflación, por lo que conviene tener presente el costo de vida futuro.</p>
         </div>
     </div>
 
@@ -202,16 +269,18 @@
     </footer>
 
     <script>
-        function calcularRetiro() {
+        function calcularRetiro(showAlertOnInvalid = true) {
             const moneda = document.getElementById('moneda').value;
-            const edadActual = parseInt(document.getElementById('edadActual').value);
-            const edadRetiro = parseInt(document.getElementById('edadRetiro').value);
-            const ahorroActual = parseFloat(document.getElementById('ahorroActual').value) || 0;
-            const aporteMensual = parseFloat(document.getElementById('aporteMensual').value) || 0;
-            const tasaInteresAnual = parseFloat(document.getElementById('tasaInteres').value) || 0;
+            const edadActual = parseInt(document.getElementById('edadActual').value, 10);
+            const edadRetiro = parseInt(document.getElementById('edadRetiro').value, 10);
+            const ahorroActual = Math.max(0, parseFloat(document.getElementById('ahorroActual').value) || 0);
+            const aporteMensual = Math.max(0, parseFloat(document.getElementById('aporteMensual').value) || 0);
+            const tasaInteresAnual = Math.max(0, parseFloat(document.getElementById('tasaInteres').value) || 0);
 
-            if (edadRetiro <= edadActual) {
-                alert("La edad de retiro debe ser mayor que la edad actual.");
+            if (isNaN(edadActual) || isNaN(edadRetiro) || edadRetiro <= edadActual) {
+                if (showAlertOnInvalid) {
+                    alert("La edad de retiro debe ser mayor que la edad actual.");
+                }
                 return;
             }
 
@@ -241,6 +310,16 @@
 
             document.getElementById('resultado').style.display = 'block';
         }
+
+        ['moneda', 'edadActual', 'edadRetiro', 'ahorroActual', 'aporteMensual', 'tasaInteres'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', () => calcularRetiro(false));
+                el.addEventListener('change', () => calcularRetiro(false));
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => calcularRetiro(false));
     </script>
 </body>
 </html>
