@@ -3,8 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Punto de Equilibrio para Negocios</title>
-    <meta name="description" content="Calcula cuántas unidades o servicios debes vender para cubrir costos fijos y variables.">
+    <title>Calculadora de Punto de Equilibrio para Negocios | Unidades e Ingresos</title>
+    <meta name="description" content="Calcula cuántas unidades o servicios debes vender para cubrir costos fijos y variables, margen de contribución e ingresos de equilibrio en USD o EUR.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-punto-equilibrio.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Calculadora de Punto de Equilibrio para Negocios">
+    <meta property="og:description" content="Descubre cuántas unidades vender para cubrir tus costos fijos y variables y alcanzar el punto de equilibrio.">
+    <meta property="og:url" content="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-punto-equilibrio.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Calculadora de Punto de Equilibrio para Negocios",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "url": "https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-punto-equilibrio.html"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es el margen de contribución unitario?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Es la diferencia entre el precio de venta por unidad y el costo variable por unidad. Indica cuánto aporta cada venta para cubrir los costos fijos y, una vez cubiertos, generar ganancia."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Por qué se redondea hacia arriba el número de unidades en el punto de equilibrio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Porque no es posible vender fracciones de unidad en la mayoría de los productos o servicios; redondear hacia arriba muestra la cantidad entera mínima necesaria para cubrir los costos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo puedo bajar mi punto de equilibrio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Puedes reducir los costos fijos mensuales, disminuir los costos variables unitarios (negociando con proveedores o mejorando procesos) o aumentar el precio de venta si el mercado lo permite."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="../styles.css">
     <style>
@@ -123,18 +181,18 @@
 
             <div class="field">
                 <label for="costosFijos">Costos Fijos Totales (al mes):</label>
-                <input type="number" id="costosFijos" placeholder="Ej. 2000" min="0" step="any">
+                <input type="number" id="costosFijos" value="2000" placeholder="Ej. 2000" min="0" step="any">
                 <small style="color: #6c757d;">Gastos que pagas sin importar cuánto vendas (alquiler, salarios fijos, servicios).</small>
             </div>
 
             <div class="field">
                 <label for="precioVenta">Precio de Venta por Unidad / Servicio:</label>
-                <input type="number" id="precioVenta" placeholder="Ej. 50" min="0" step="any">
+                <input type="number" id="precioVenta" value="50" placeholder="Ej. 50" min="0" step="any">
             </div>
 
             <div class="field">
                 <label for="costoVariable">Costo Variable por Unidad / Servicio:</label>
-                <input type="number" id="costoVariable" placeholder="Ej. 20" min="0" step="any">
+                <input type="number" id="costoVariable" value="20" placeholder="Ej. 20" min="0" step="any">
                 <small style="color: #6c757d;">Gastos que cambian según cada unidad producida (materia prima, comisiones, empaque).</small>
             </div>
 
@@ -170,18 +228,28 @@
             </ul>
             <p>Aplicando la fórmula: 3,000 ÷ (5 - 2) = 3,000 ÷ 3 = <strong>1,000 tazas de café</strong> al mes.</p>
             <p>Necesitas vender al menos 1,000 tazas mensuales (equivalentes a 5,000 USD en ingresos) para no tener pérdidas.</p>
+
+            <h3>Preguntas Frecuentes (FAQ)</h3>
+            <h4>1. ¿Qué es el margen de contribución unitario?</h4>
+            <p>Es lo que queda de cada venta tras restar el costo variable unitario (Precio de Venta − Costo Variable). Ese importe es el que va cubriendo tus costos fijos hasta alcanzar el equilibrio.</p>
+
+            <h4>2. ¿Por qué se redondea hacia arriba el número de unidades?</h4>
+            <p>Si el cálculo da, por ejemplo, 66.67 unidades, necesitas vender 67 unidades enteras para cubrir por completo los costos fijos.</p>
+
+            <h4>3. ¿Cómo puedo reducir mi punto de equilibrio?</h4>
+            <p>Bajando costos fijos, negociando mejores precios en insumos o comisiones variables, o ajustando el precio de venta de tu producto o servicio.</p>
         </div>
 
         <footer>
             <a href="../privacidad.html">Política de Privacidad</a> | 
             <a href="../terminos.html">Términos y Condiciones</a> | 
             <a href="../contacto.html">Contacto</a>
-            <p style="margin-top: 15px; color: #6c757d;">© 2023 Calculadora de Negocios. Todos los derechos reservados.</p>
+            <p style="margin-top: 15px; color: #6c757d;">© 2026 Calculadora de Negocios. Todos los derechos reservados.</p>
         </footer>
     </div>
 
     <script>
-        document.getElementById('calcularBtn').addEventListener('click', function() {
+        function ejecutarCalculo(mostrarAlertas) {
             const monedaSimbolo = document.getElementById('moneda').value === 'USD' ? '$' : '€';
             const costosFijos = parseFloat(document.getElementById('costosFijos').value);
             const precioVenta = parseFloat(document.getElementById('precioVenta').value);
@@ -193,13 +261,13 @@
             const resMargen = document.getElementById('resMargen');
 
             if (isNaN(costosFijos) || isNaN(precioVenta) || isNaN(costoVariable)) {
-                alert('Por favor, completa todos los campos con números válidos.');
+                if (mostrarAlertas) alert('Por favor, completa todos los campos con números válidos.');
                 resDiv.style.display = 'none';
                 return;
             }
 
             if (costosFijos < 0 || precioVenta < 0 || costoVariable < 0) {
-                alert('Los valores no pueden ser negativos.');
+                if (mostrarAlertas) alert('Los valores no pueden ser negativos.');
                 resDiv.style.display = 'none';
                 return;
             }
@@ -207,19 +275,36 @@
             const margenContribucion = precioVenta - costoVariable;
 
             if (margenContribucion <= 0) {
-                alert('El precio de venta por unidad debe ser mayor que el costo variable unitario para poder calcular el punto de equilibrio.');
+                if (mostrarAlertas) alert('El precio de venta por unidad debe ser mayor que el costo variable unitario para poder calcular el punto de equilibrio.');
                 resDiv.style.display = 'none';
                 return;
             }
 
             const puntoEquilibrioUnidades = costosFijos / margenContribucion;
-            const ingresosEquilibrio = puntoEquilibrioUnidades * precioVenta;
+            const unidadesRedondeadas = Math.ceil(puntoEquilibrioUnidades);
+            const ingresosEquilibrio = unidadesRedondeadas * precioVenta;
 
-            resUnidades.textContent = `Debes vender: ${Math.ceil(puntoEquilibrioUnidades)} unidades/servicios`;
-            resIngresos.textContent = `Ingresos necesarios: ${monedaSimbolo}${ingresosEquilibrio.toFixed(2)}`;
-            resMargen.textContent = `Margen de contribución por unidad: ${monedaSimbolo}${margenContribucion.toFixed(2)}`;
+            resUnidades.textContent = `Debes vender: ${unidadesRedondeadas.toLocaleString('es-ES')} unidades/servicios`;
+            resIngresos.textContent = `Ingresos necesarios: ${monedaSimbolo}${ingresosEquilibrio.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            resMargen.textContent = `Margen de contribución por unidad: ${monedaSimbolo}${margenContribucion.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
             resDiv.style.display = 'block';
+        }
+
+        document.getElementById('calcularBtn').addEventListener('click', function() {
+            ejecutarCalculo(true);
+        });
+
+        ['moneda', 'costosFijos', 'precioVenta', 'costoVariable'].forEach(function(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function() { ejecutarCalculo(false); });
+                el.addEventListener('change', function() { ejecutarCalculo(false); });
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            ejecutarCalculo(false);
         });
     </script>
 </body>
