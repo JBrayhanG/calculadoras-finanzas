@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadoras Financieras en USD y EUR | JBrayhanG</title>
+  <title>JBrayhanG · Calculadoras Financieras</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938"
        crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-alt: #f1f5f9;
       --border: #e2e8f0;
       --border-hover: #94a3b8;
       --text: #0f172a;
@@ -37,12 +36,12 @@
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Barra superior institucional */
+    /* Barra superior */
     .navbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -52,7 +51,7 @@
     }
 
     .navbar-inner {
-      min-height: 66px;
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -74,7 +73,7 @@
     .brand-mark {
       width: 30px;
       height: 30px;
-      border-radius: 7px;
+      border-radius: 8px;
       background: var(--primary);
       color: #ffffff;
       display: inline-flex;
@@ -89,14 +88,13 @@
       align-items: center;
       gap: 20px;
       flex-wrap: wrap;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
@@ -104,8 +102,8 @@
     }
 
     /* Cabecera */
-    .hero {
-      padding: 44px 0 32px;
+    .page-header {
+      padding: 40px 0 24px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -129,142 +127,127 @@
       border: 1px solid #a7f3d0;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       margin-bottom: 14px;
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.85rem, 3.8vw, 2.5rem);
-      line-height: 1.15;
+    .page-header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.6vw, 2.3rem);
       letter-spacing: -0.025em;
     }
 
-    .subtitle {
+    .page-header p {
       margin: 0;
-      font-size: 1.04rem;
       color: var(--text-secondary);
-      max-width: 64ch;
+      font-size: 1rem;
+      max-width: 62ch;
     }
 
-    /* Cuadrícula de calculadoras */
+    /* Grid de calculadoras */
     .section {
-      padding: 40px 0 24px;
+      padding: 36px 0 20px;
     }
 
     .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .section-head h2 {
-      margin: 0;
-      font-size: 1.3rem;
+      margin: 0 0 4px;
+      font-size: 1.25rem;
       letter-spacing: -0.02em;
     }
 
     .section-head p {
       margin: 0;
-      font-size: 0.9rem;
       color: var(--muted);
+      font-size: 0.9rem;
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
     }
 
-    .card {
+    .calc-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      text-decoration: none;
-      color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
+    .calc-card:hover {
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
       border-color: var(--border-hover);
     }
 
-    .card-badge {
+    .calc-tag {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
       margin-bottom: 12px;
     }
 
-    .card h3 {
+    .calc-card h3 {
       margin: 0 0 8px;
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       letter-spacing: -0.015em;
-      color: var(--text);
     }
 
-    .card p {
+    .calc-card p {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
     }
 
-    .card-action {
-      font-size: 0.9rem;
+    .calc-link {
+      color: var(--text);
+      text-decoration: none;
       font-weight: 600;
-      color: var(--primary);
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .card:hover .card-action {
+    .calc-link:hover {
       color: var(--accent);
     }
 
-    /* Aviso de uso */
-    .notice {
+    /* Criterio de uso */
+    .criteria {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 24px;
-      margin: 24px 0 44px;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 32px 0 40px;
       box-shadow: var(--shadow-sm);
     }
 
-    .notice h2 {
+    .criteria h3 {
       margin: 0 0 6px;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
-    .notice p {
+    .criteria p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
     }
 
@@ -272,24 +255,22 @@
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 28px 0 38px;
-      font-size: 0.88rem;
+      padding: 26px 0 34px;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    .footer-top {
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
     }
 
     .footer-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
@@ -299,11 +280,69 @@
       font-weight: 500;
     }
 
-    .footer-links a:hover { color: var(--accent); }
+    .footer-links a:hover {
+      color: var(--accent);
+    }
 
-    .footer-bottom {
-      padding-top: 14px;
-      font-size: 0.82rem;
+    /* Bloqueo Anti-AdBlock */
+    #adblock-wall {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .adblock-card {
+      background: var(--surface);
+      color: var(--text);
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .adblock-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .adblock-card p {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .adblock-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .adblock-btn:hover {
+      background: #1e293b;
+    }
+
+    .adblock-legal {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .adblock-legal a {
+      color: var(--accent);
+      text-decoration: none;
     }
   </style>
 </head>
@@ -312,97 +351,120 @@
     <div class="container navbar-inner">
       <a class="brand" href="https://jbrayhang.github.io/">
         <span class="brand-mark">JB</span>
-        <span>JBrayhanG · Finanzas</span>
+        <span>JBrayhanG · Finanzas &amp; Utilidades</span>
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="https://jbrayhang.github.io/">Inicio</a>
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/">Finanzas</a>
         <a href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Comisiones</a>
         <a href="https://jbrayhang.github.io/conversores-rapidos/">Conversores</a>
-        <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
+        <a href="contacto.html">Contacto</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="breadcrumb"><a href="https://jbrayhang.github.io/">Inicio</a> / Calculadoras Financieras</div>
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span>Cálculo directo en navegador · Referencias en USD y EUR</span>
+    <section class="page-header">
+      <div class="breadcrumb">
+        <a href="https://jbrayhang.github.io/">Inicio</a> / Calculadoras Financieras
       </div>
+      <div class="eyebrow">Cálculo directo en navegador · Referencias en USD y EUR</div>
       <h1>Calculadoras Financieras</h1>
-      <p class="subtitle">
-        Herramientas prácticas en USD y EUR para presupuesto, ahorro, préstamos e inversión con estructura clara y sin registros.
-      </p>
+      <p>Herramientas prácticas en USD y EUR para presupuesto, ahorro, préstamos, tarifas e inversión con estructura clara y sin registros.</p>
     </section>
 
-    <section class="section" aria-label="Catálogo de calculadoras">
+    <section class="section" aria-label="Herramientas disponibles">
       <div class="section-head">
         <h2>Herramientas disponibles</h2>
-        <p>Elige la calculadora según el escenario que deseas simular.</p>
+        <p>Elige la calculadora según el escenario que desees simular.</p>
       </div>
 
       <div class="cards-grid">
-        <a class="card" href="cuota-hipotecaria.html">
+        <article class="calc-card">
           <div>
-            <span class="card-badge">Vivienda · USD / EUR</span>
-            <h3>Calculadora de Cuota Hipotecaria (USD y EUR)</h3>
-            <p>Calcula el pago mensual de una hipoteca fija, intereses totales y tabla resumen para compradores en EE. UU. y España.</p>
+            <span class="calc-tag">Vivienda · USD / EUR</span>
+            <h3>Calculadora de Cuota Hipotecaria</h3>
+            <p>Calcula el pago mensual de una hipoteca fija, intereses totales y desglose para compradores en EE. UU. y España.</p>
           </div>
-          <span class="card-action">Abrir calculadora →</span>
-        </a>
+          <a class="calc-link" href="calculadoras/calculadora-hipoteca-eeuu-espana.html">Abrir calculadora →</a>
+        </article>
 
-        <a class="card" href="presupuesto-50-30-20.html">
+        <article class="calc-card">
           <div>
-            <span class="card-badge">Presupuesto mensual</span>
+            <span class="calc-tag">Presupuesto mensual</span>
             <h3>Calculadora de Presupuesto 50/30/20</h3>
             <p>Distribuye tu ingreso neto mensual en necesidades, gastos personales y ahorro en dólares o euros.</p>
           </div>
-          <span class="card-action">Abrir calculadora →</span>
-        </a>
+          <a class="calc-link" href="calculadoras/calculadora-regla-50-30-20.html">Abrir calculadora →</a>
+        </article>
 
-        <a class="card" href="tarifa-hora-freelance.html">
+        <article class="calc-card">
           <div>
-            <span class="card-badge">Ingresos independientes</span>
+            <span class="calc-tag">Ingresos independientes</span>
             <h3>Calculadora de Tarifa por Hora Freelance</h3>
             <p>Calcula cuánto cobrar por hora en USD o EUR según tu meta mensual, vacaciones e impuestos estimados.</p>
           </div>
-          <span class="card-action">Abrir calculadora →</span>
-        </a>
+          <a class="calc-link" href="calculadoras/calculadora-tarifa-freelance-remoto.html">Abrir calculadora →</a>
+        </article>
 
-        <a class="card" href="fondo-emergencia.html">
+        <article class="calc-card">
           <div>
-            <span class="card-badge">Respaldo y liquidez</span>
+            <span class="calc-tag">Respaldo y liquidez</span>
             <h3>Calculadora de Fondo de Emergencia</h3>
             <p>Determina cuánto ahorrar para cubrir de 3 a 12 meses de gastos esenciales en EE. UU. o España.</p>
           </div>
-          <span class="card-action">Abrir calculadora →</span>
-        </a>
+          <a class="calc-link" href="calculadoras/calculadora-fondo-emergencia.html">Abrir calculadora →</a>
+        </article>
 
-        <a class="card" href="prestamo-personal.html">
+        <article class="calc-card">
           <div>
-            <span class="card-badge">Financiación</span>
+            <span class="calc-tag">Financiación</span>
             <h3>Calculadora de Préstamo Personal y Cuotas</h3>
             <p>Simula la cuota mensual y el costo total de financiación de un préstamo en USD o EUR.</p>
           </div>
-          <span class="card-action">Abrir calculadora →</span>
-        </a>
+          <a class="calc-link" href="calculadoras/calculadora-amortizacion-prestamo.html">Abrir calculadora →</a>
+        </article>
 
-        <a class="card" href="retorno-inversion-roi.html">
+        <article class="calc-card">
           <div>
-            <span class="card-badge">Rendimiento</span>
+            <span class="calc-tag">Rendimiento</span>
             <h3>Calculadora de Retorno de Inversión (ROI)</h3>
             <p>Mide la rentabilidad neta y el porcentaje de ganancia de cualquier inversión o proyecto.</p>
           </div>
-          <span class="card-action">Abrir calculadora →</span>
-        </a>
+          <a class="calc-link" href="calculadoras/calculadora-roi-inversion.html">Abrir calculadora →</a>
+        </article>
 
-        <!-- FIN_TARJETAS -->
+        <article class="calc-card">
+          <div>
+            <span class="calc-tag">Largo plazo</span>
+            <h3>Calculadora de Ahorro para Jubilación</h3>
+            <p>Proyecta el capital acumulado con aportes periódicos y rendimiento compuesto a lo largo del tiempo.</p>
+          </div>
+          <a class="calc-link" href="calculadoras/calculadora-ahorro-jubilacion.html">Abrir calculadora →</a>
+        </article>
+
+        <article class="calc-card">
+          <div>
+            <span class="calc-tag">Negocio</span>
+            <h3>Calculadora de Punto de Equilibrio</h3>
+            <p>Estima cuántas unidades o ingresos necesitas generar para cubrir tus costos fijos y variables.</p>
+          </div>
+          <a class="calc-link" href="calculadoras/calculadora-punto-equilibrio.html">Abrir calculadora →</a>
+        </article>
+
+        <article class="calc-card">
+          <div>
+            <span class="calc-tag">Capitalización</span>
+            <h3>Calculadora de Interés Compuesto</h3>
+            <p>Calcula el crecimiento de tu capital inicial y aportes periódicos bajo distintas frecuencias de capitalización.</p>
+          </div>
+          <a class="calc-link" href="calculadoras/interes-compuesto.html">Abrir calculadora →</a>
+        </article>
       </div>
     </section>
 
-    <section class="notice" aria-label="Nota informativa">
-      <h2>Criterio de uso</h2>
+    <section class="criteria" aria-label="Criterio de uso">
+      <h3>Criterio de uso</h3>
       <p>
         Los resultados de estas calculadoras son estimaciones matemáticas con fines orientativos y educativos. No constituyen asesoría financiera, fiscal ni de inversión vinculante.
       </p>
@@ -410,19 +472,59 @@
   </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-top">
-        <strong>JBrayhanG · Calculadoras Financieras</strong>
-        <div class="footer-links">
-          <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Política de Privacidad</a>
-          <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos de Uso</a>
-          <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        © 2026 JBrayhanG · Soporte y consultas: brayhangonzalez26@gmail.com
+    <div class="container footer-inner">
+      <div>© 2026 JBrayhanG · brayhangonzalez26@gmail.com</div>
+      <div class="footer-links">
+        <a href="privacidad.html">Privacidad</a>
+        <a href="terminos.html">Términos</a>
+        <a href="contacto.html">Contacto</a>
       </div>
     </div>
   </footer>
+
+  <!-- Aviso Anti-AdBlock -->
+  <div id="adblock-wall" role="dialog" aria-modal="true" aria-labelledby="adblock-title">
+    <div class="adblock-card">
+      <h2 id="adblock-title">Activa los anuncios para continuar</h2>
+      <p>
+        El acceso gratuito a estas herramientas se sostiene mediante publicidad. Detectamos que el script de anuncios está bloqueado o desactivado; desactiva tu bloqueador para este sitio y recarga.
+      </p>
+      <button type="button" class="adblock-btn" onclick="location.reload()">Ya lo desactivé, recargar</button>
+      <div class="adblock-legal">
+        <a href="privacidad.html">Privacidad</a> ·
+        <a href="terminos.html">Términos</a> ·
+        <a href="contacto.html">Contacto</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function checkAdsBlocked() {
+        const bait = document.createElement('div');
+        bait.className = 'adsbox ad-placement pub_300x250';
+        bait.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
+        document.body.appendChild(bait);
+
+        setTimeout(function () {
+          const baitHidden = !bait || bait.offsetParent === null || bait.offsetHeight === 0;
+          const scriptBlocked = !window.adsbygoogle;
+          if (bait) bait.remove();
+
+          if (scriptBlocked || baitHidden) {
+            const wall = document.getElementById('adblock-wall');
+            wall.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+          }
+        }, 1800);
+      }
+
+      if (document.readyState === 'complete') {
+        checkAdsBlocked();
+      } else {
+        window.addEventListener('load', checkAdsBlocked);
+      }
+    })();
+  </script>
 </body>
 </html>
