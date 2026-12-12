@@ -4,7 +4,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora de Interés Compuesto Mensual (USD y EUR) | FinanzasCalc</title>
-  <meta name="description" content="Calcula cuánto crecerá tu ahorro o inversión con interés compuesto y aportes mensuales en dólares (EE. UU.) o euros (España).">
+  <meta name="description" content="Calcula cuánto crecerá tu ahorro o inversión con interés compuesto y aportes mensuales en dólares (EE. UU.) o euros (España). Incluye fórmula, ejemplo y FAQ.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/interes-compuesto.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Calculadora de Interés Compuesto Mensual (USD y EUR)">
+  <meta property="og:description" content="Estima el capital acumulado combinando capital inicial, aportes mensuales y tasa de interés anual en USD o EUR.">
+  <meta property="og:url" content="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/interes-compuesto.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Calculadora de Interés Compuesto Mensual",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/interes-compuesto.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué diferencia hay entre interés simple e interés compuesto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El interés simple se calcula únicamente sobre el capital inicial, mientras que el interés compuesto suma los intereses generados al saldo para que también produzcan rendimientos en los periodos siguientes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo influyen los aportes mensuales en el resultado final?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aportar de forma constante cada mes incrementa el capital base sobre el que se calcula el interés y acelera el crecimiento a mediano y largo plazo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El cálculo incluye impuestos, comisiones o inflación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Es una proyección matemática bruta antes de impuestos sobre rendimientos, comisiones de productos financieros o ajuste por inflación."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938" crossorigin="anonymous"></script>
+
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -47,33 +107,7 @@
     </div>
 
     <section>
-      <h2>¿Cómo funciona este cálculo?</h2>
-      <p>El interés compuesto reinvierte los rendimientos generados cada mes sobre el saldo acumulado. Es una referencia clave tanto para cuentas de alto rendimiento e índices en Estados Unidos como para fondos indexados y planes de ahorro en España.</p>
-    </section>
-  </main>
+      <h2>Ejemplo Práctico de Interés Compuesto</h2>
+      <p>Con un capital inicial de <strong>$1,000</strong>, un aporte mensual de <strong>$200</strong>, una tasa anual del <strong>7%</strong> y un plazo de <strong>10 años</strong> (120 meses), aportarás <strong>$25,000</strong> de tu bolsillo y el rendimiento compuesto sumará más de <strong>$11,000</strong> adicionales sobre el saldo acumulado.</p>
 
-  <script>
-    function calcular() {
-      const m = document.getElementById('moneda').value;
-      const p = parseFloat(document.getElementById('inicial').value) || 0;
-      const pmt = parseFloat(document.getElementById('mensual').value) || 0;
-      const r = (parseFloat(document.getElementById('tasa').value) || 0) / 100 / 12;
-      const n = (parseFloat(document.getElementById('anos').value) || 1) * 12;
-
-      let total = p;
-      for (let i = 0; i < n; i++) {
-        total = (total + pmt) * (1 + r);
-      }
-      const aportado = p + (pmt * n);
-      const intereses = total - aportado;
-
-      document.getElementById('resultado').innerHTML =
-        `Total estimado: ${m}${total.toLocaleString('es-ES', {maximumFractionDigits: 2})}<br>` +
-        `Total aportado: ${m}${aportado.toLocaleString('es-ES', {maximumFractionDigits: 2})} | ` +
-        `Rendimiento generado: ${m}${intereses.toLocaleString('es-ES', {maximumFractionDigits: 2})}`;
-    }
-    document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calcular));
-    calcular();
-  </script>
-</body>
-</html>
+      <h2
