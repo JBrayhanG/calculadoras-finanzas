@@ -3,8 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Préstamo Personal y Cuotas</title>
-    <meta name="description" content="Simula la cuota mensual y el costo total de financiación de un préstamo en USD o EUR.">
+    <title>Calculadora de Préstamo Personal y Cuotas | Simulador en USD y EUR</title>
+    <meta name="description" content="Calcula la cuota mensual, total de intereses y costo total de un préstamo personal en USD o EUR según monto, tasa anual y plazo en meses.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-amortizacion-prestamo.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Calculadora de Préstamo Personal y Cuotas">
+    <meta property="og:description" content="Simula tu cuota mensual y el costo total de financiación con amortización en dólares o euros.">
+    <meta property="og:url" content="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-amortizacion-prestamo.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Calculadora de Préstamo Personal y Cuotas",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "url": "https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-amortizacion-prestamo.html"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué diferencia hay entre la tasa de interés y el costo total?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La tasa de interés es el porcentaje que cobra la entidad por prestarte el dinero sobre el saldo pendiente. El costo total incluye el capital solicitado más la suma de todos los intereses acumulados durante la vida del préstamo."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Puedo realizar pagos anticipados para reducir la cuota o el plazo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Por lo general, la mayoría de las entidades permiten amortizaciones o pagos adelantados. Dependiendo de las cláusulas de tu contrato, podrás elegir si deseas reducir la cuota mensual manteniendo el plazo, o acortar el plazo reduciendo los intereses totales."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo afecta el plazo del préstamo a mis finanzas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Un plazo más largo reduce la cuota mensual, facilitando el flujo de caja a corto plazo, pero incrementa el monto total de los intereses pagados al final. Un plazo más corto implica cuotas más altas, pero menor interés acumulado."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938" crossorigin="anonymous"></script>
+
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -33,7 +93,7 @@
 
             <div class="field">
                 <label for="rate">Tasa de Interés Anual (APR / TIN %)</label>
-                <input type="number" id="rate" value="7.5" min="0.1" max="100" step="0.1">
+                <input type="number" id="rate" value="7.5" min="0" max="100" step="0.1">
             </div>
 
             <div class="field">
@@ -50,19 +110,26 @@
         </div>
 
         <section style="margin-top: 40px;">
-            <h2>Contexto y Funcionamiento del Préstamo Personal</h2>
+            <h2>Fórmula y Ejemplo Práctico</h2>
+            <p>Esta calculadora aplica la fórmula de cuota fija de amortización: <em>M = P × [r(1 + r)<sup>n</sup>] / [(1 + r)<sup>n</sup> − 1]</em>, donde <strong>P</strong> es el capital del préstamo, <strong>r</strong> es la tasa de interés mensual (tasa anual dividida entre 12) y <strong>n</strong> es el número total de cuotas mensuales.</p>
+            <p><strong>Ejemplo:</strong> Para un préstamo de <strong>$10,000</strong> a <strong>36 meses</strong> con una tasa anual del <strong>7.5%</strong> (0.625% mensual), la cuota mensual estimada es de <strong>$311.06</strong>, el total de intereses es de <strong>$1,198.05</strong> y el costo total del préstamo asciende a <strong>$11,198.05</strong> (sin incluir comisiones de apertura o seguros que pueda exigir la entidad).</p>
+
+            <h2 style="margin-top: 30px;">Contexto y Funcionamiento del Préstamo Personal</h2>
             <p>Ya te encuentres en Estados Unidos evaluando un préstamo personal en dólares (USD) o en España calculando un financiamiento en euros (EUR), entender las condiciones del mercado es fundamental. En EE. UU., las entidades financieras suelen regirse por el APR (Annual Percentage Rate), que incluye comisiones, mientras que en España e Hispanoamérica es común el uso del TIN y la TAE. Esta herramienta te permite proyectar tus pagos mensuales mediante el sistema de amortización francés, asegurando que conozcas de antemano el impacto en tu presupuesto.</p>
-            
+
             <h3>Preguntas Frecuentes (FAQ)</h3>
-            
+
             <h4>1. ¿Qué diferencia hay entre la tasa de interés y el costo total?</h4>
             <p>La tasa de interés es el porcentaje que cobra la entidad por prestarte el dinero sobre el saldo pendiente. El costo total incluye el capital solicitado más la suma de todos los intereses acumulados durante la vida del préstamo.</p>
 
             <h4>2. ¿Puedo realizar pagos anticipados para reducir la cuota o el plazo?</h4>
-            <p>Por lo general, la mayoría de los bancos permiten amortizaciones o pagos adelantados. Dependiendo de las cláusulas de tu contrato en EE. UU. o España, podrás elegir si deseas reducir la cuota mensual manteniendo el plazo, o acortar el plazo reduciendo los intereses totales.</p>
+            <p>Por lo general, la mayoría de las entidades permiten amortizaciones o pagos adelantados. Dependiendo de las cláusulas de tu contrato en EE. UU. o España, podrás elegir si deseas reducir la cuota mensual manteniendo el plazo, o acortar el plazo reduciendo los intereses totales.</p>
 
             <h4>3. ¿Cómo afecta el plazo del préstamo a mis finanzas?</h4>
             <p>Un plazo más largo reduce la cuota mensual, facilitando el flujo de caja a corto plazo, pero incrementa significativamente el monto total de los intereses pagados al final. Un plazo más corto implica cuotas más altas, pero un ahorro considerable en la financiación.</p>
+
+            <h4>4. ¿Qué debo revisar en el contrato antes de aceptar un préstamo?</h4>
+            <p>Revisa la TAE o APR real, posibles comisiones de apertura o estudio, comisiones por amortización anticipada o cancelación total, y si la cuota mensual se ajusta cómodamente a tu capacidad de pago sin comprometer tu fondo de emergencia.</p>
         </section>
     </div>
 
@@ -71,14 +138,14 @@
             const currencySelect = document.getElementById('currency').value;
             const principal = parseFloat(document.getElementById('amount').value);
             const annualRate = parseFloat(document.getElementById('rate').value);
-            const months = parseInt(document.getElementById('term').value);
+            const months = parseInt(document.getElementById('term').value, 10);
 
             const monthlyPaymentEl = document.getElementById('monthlyPayment');
             const totalInterestEl = document.getElementById('totalInterest');
             const totalPaymentEl = document.getElementById('totalPayment');
+            const symbol = currencySelect === 'USD' ? '$' : '€';
 
-            if (isNaN(principal) || isNaN(annualRate) || isNaN(months) || principal <= 0 || months <= 0) {
-                const symbol = currencySelect === 'USD' ? '$' : '€';
+            if (isNaN(principal) || isNaN(annualRate) || isNaN(months) || principal <= 0 || months <= 0 || annualRate < 0) {
                 monthlyPaymentEl.textContent = symbol + '0.00';
                 totalInterestEl.textContent = symbol + '0.00';
                 totalPaymentEl.textContent = symbol + '0.00';
@@ -97,11 +164,9 @@
             const totalPayment = monthlyPayment * months;
             const totalInterest = totalPayment - principal;
 
-            const symbol = currencySelect === 'USD' ? '$' : '€';
-            
-            monthlyPaymentEl.textContent = symbol + monthlyPayment.toFixed(2);
-            totalInterestEl.textContent = symbol + totalInterest.toFixed(2);
-            totalPaymentEl.textContent = symbol + totalPayment.toFixed(2);
+            monthlyPaymentEl.textContent = symbol + monthlyPayment.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            totalInterestEl.textContent = symbol + totalInterest.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            totalPaymentEl.textContent = symbol + totalPayment.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
         document.getElementById('currency').addEventListener('change', calculateLoan);
